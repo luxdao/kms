@@ -1,19 +1,48 @@
-# Platform-native CI/CD — luxfi/kms
+# luxfi/kms — how it builds, gates and ships. The caller is
+# .github/workflows/cicd.yml, which imports hanzoai/ci.
 #
-# BUILD IS NOT DECLARED HERE. ghcr.io/luxfi/kms is built and pushed by
-# .hanzo/workflows/release.yml on the native forge runners (git.hanzo.ai ->
-# git-runner, pool `linux-amd64`). That workflow smokes the image
-# against /healthz before a manifest exists and proves the pushed tag resolves
-# after, and it is the only thing that publishes this image.
-#
-# ONE publisher per image. An `images:` block here would put a second, ungated
-# build on the same `vX.Y.Z` tag from the same commit — two producers racing one
-# name, and the one that wins is whichever finishes last. The platform lane
-# yields to a repo's own `.hanzo/workflows/cicd.yml`; release.yml is a workflow
-# of its own, so the yield is spelled by declaring no build.
-#
-# Schema: ~/work/hanzo/platform/docs/PLATFORM_CI.md §hanzo.yml.
-#
-# No `deploy:` block either. The kms Deployment in the hanzo namespace is
-# kustomize-managed and carries no operator CR, so there is nothing here for the
-# Service-CR rollout to target. Rolling the image stays a separate, explicit step.
+# CGO_ENABLED=0 on the gates: the pure-Go SQLite half of hanzoai/sqlite needs
+# no C toolchain on the runner. The image links libsqlcipher (Dockerfile),
+# which the door builds natively on each architecture.
+test:
+  - name: go-build
+    run: |
+      set -e
+      export GOWORK=off CGO_ENABLED=0
+      go build ./...
+  - name: go-vet
+    run: |
+      set -e
+      export GOWORK=off CGO_ENABLED=0
+      go vet ./...
+  - name: go-test
+    run: |
+      set -e
+      export GOWORK=off CGO_ENABLED=0
+      go test -count=1 ./...
+  - name: healthz
+    # The server boots and answers, on a scratch store and a loopback port.
+    # KMS_LISTEN and KMS_DATA_DIR are what the binary reads; its defaults
+    # (:8080, /data/kms) are the production ones and must not be touched here.
+    run: |
+      set -euo pipefail
+      export GOWORK=off CGO_ENABLED=0
+      d=$(mktemp -d)
+      go build -o "$d/kms" ./cmd/kms
+      KMS_LISTEN=127.0.0.1:18080 KMS_DATA_DIR="$d/data" KMS_HOME_ORG=smoke \
+        KMS_ENCRYPTION_KEY_B64="$(head -c 32 /dev/urandom | base64 | tr -d '\n')" \
+        "$d/kms" serve > "$d/log" 2>&1 &
+      pid=$!
+      for i in $(seq 1 30); do
+        if curl -sf http://127.0.0.1:18080/healthz; then kill "$pid"; exit 0; fi
+        sleep 1
+      done
+      kill "$pid" || true; tail -40 "$d/log"
+      echo "::error::kms never answered /healthz"; exit 1
+
+images:
+  - name: kms
+    context: .
+    dockerfile: Dockerfile
+    repo: ghcr.io/luxfi/kms
+    platforms: [linux/amd64, linux/arm64]

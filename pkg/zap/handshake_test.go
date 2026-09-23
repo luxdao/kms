@@ -223,7 +223,6 @@ func TestHandshake_ReplayDefense(t *testing.T) {
 	// under run #1's server send counter (also 1), so the *nonce counter
 	// position* matches but the AEAD key does not. The Open above would
 	// have caught any cross-key forgery.)
-	_ = atkCtr
 }
 
 // TestSession_NonceDirectionality asserts that a frame the server seals
