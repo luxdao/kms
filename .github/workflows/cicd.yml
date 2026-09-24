@@ -11,4 +11,8 @@ concurrency:
 jobs:
   cicd:
     uses: hanzoai/ci/.github/workflows/build.yml@v2
-    secrets: inherit
+    # `inherit` stops at the org boundary, so hanzoai/ci would see no KMS
+    # identity; the pair is handed over by name.
+    secrets:
+      KMS_CLIENT_ID: ${{ secrets.KMS_CLIENT_ID }}
+      KMS_CLIENT_SECRET: ${{ secrets.KMS_CLIENT_SECRET }}
