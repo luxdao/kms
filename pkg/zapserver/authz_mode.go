@@ -58,8 +58,8 @@ import (
 	"maps"
 	"strings"
 
-	"github.com/luxfi/ids"
-	"github.com/luxfi/log"
+	"lux.network/ids"
+	"lux.network/log"
 )
 
 // AuthzMode selects how scope decisions are applied. The zero value is

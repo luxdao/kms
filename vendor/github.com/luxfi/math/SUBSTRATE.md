@@ -1,6 +1,6 @@
 # Lux Math — High-Performance Cryptographic Substrate
 
-LP-107 reference implementation. The `luxfi/math` Go module owns the
+LP-107 reference implementation. The `lux.network/math` Go module owns the
 canonical Go reference for every cryptographic-math primitive that
 Lux protocols share, with a backend interface that lets native CPU
 (AVX2 / NEON / cgo+C++) and GPU (CUDA / Metal / WGSL) realizations
@@ -29,7 +29,7 @@ drop in behind it.
   through `codec.Reader`; the `ReadUint64Slice` recursion + OOM bug
   classes are fixed centrally.
 * **No re-implementation.** Where the canonical impl already lives
-  in `luxfi/lattice` (Lattigo-derived NTT/Montgomery), the substrate
+  in `lux.network/lattice` (Lattigo-derived NTT/Montgomery), the substrate
   delegates rather than fork. LP-107 Phase 3 inverts the dependency.
 * **One ID space.** `params.ModulusID` / `NTTParamID` / etc. are
   stable strings; renaming is a breaking change. KATs key off them.
@@ -70,7 +70,7 @@ GOWORK=off go test ./...
 ## Design references
 
 * [`LP-107`](../lps/LP-107-lux-math-substrate.md) — full spec.
-* [`lattice/v7/ring`](https://github.com/luxfi/lattice/tree/main/ring)
+* [`lattice/v7/ring`](https://github.com/luxdao/lattice/tree/main/ring)
   — canonical Lattigo-derived NTT/Montgomery body that this module
   delegates to.
 * [`luxcpp/crypto/corona`](https://github.com/luxcpp/crypto/tree/main/corona)

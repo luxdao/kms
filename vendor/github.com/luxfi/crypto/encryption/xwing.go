@@ -8,7 +8,7 @@ import (
 	"fmt"
 	"io"
 
-	"github.com/luxfi/age"
+	"lux.network/age"
 )
 
 // XWingRecipient implements age.Recipient using X-Wing hybrid KEM

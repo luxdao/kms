@@ -7,7 +7,7 @@ import (
 	"container/list"
 	"sync"
 
-	"github.com/luxfi/cache"
+	"lux.network/cache"
 )
 
 // SizedCache is an LRU cache bounded by total size rather than entry count.

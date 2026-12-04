@@ -15,7 +15,7 @@
 package secp256k1
 
 import (
-	_ "github.com/luxfi/crypto/secp256k1/libsecp256k1/include"
-	_ "github.com/luxfi/crypto/secp256k1/libsecp256k1/src"
-	_ "github.com/luxfi/crypto/secp256k1/libsecp256k1/src/modules/recovery"
+	_ "lux.network/crypto/secp256k1/libsecp256k1/include"
+	_ "lux.network/crypto/secp256k1/libsecp256k1/src"
+	_ "lux.network/crypto/secp256k1/libsecp256k1/src/modules/recovery"
 )

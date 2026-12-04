@@ -6,7 +6,7 @@ import (
 	"encoding/json"
 	"testing"
 
-	kmszap "github.com/luxfi/kms/pkg/zap"
+	kmszap "lux.network/kms/pkg/zap"
 )
 
 // What this connection carries is the root key every per-secret DEK is wrapped

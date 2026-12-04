@@ -8,7 +8,7 @@ import (
 	"errors"
 	"io"
 
-	"github.com/luxfi/crypto/mldsa"
+	"lux.network/crypto/mldsa"
 	"golang.org/x/crypto/sha3"
 )
 

@@ -105,7 +105,7 @@ lux/accel/
 ```go
 package main
 
-import "github.com/luxfi/accel"
+import "lux.network/accel"
 
 func main() {
     // Initialize
@@ -177,7 +177,7 @@ Search list compiled into `code_cpu.go` (in compiler/linker order):
 6. `/opt/lux/{include,lib}` — Lux canonical prefix.
 7. `${SRCDIR}/../../../mlx/{include,build}` — in-tree dev fallback.
    Resolves only when accel is checked out in a workspace next to
-   `luxfi/mlx`; in the Go module cache this path doesn't exist and
+   `lux.network/mlx`; in the Go module cache this path doesn't exist and
    is silently skipped.
 
 To target a non-listed prefix, set the standard cgo env vars at build

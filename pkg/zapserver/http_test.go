@@ -30,12 +30,12 @@ import (
 	"testing"
 	"time"
 
-	"github.com/luxfi/ids"
-	"github.com/luxfi/keys"
-	"github.com/luxfi/kms/pkg/envelope"
-	"github.com/luxfi/kms/pkg/store"
-	"github.com/luxfi/log"
-	badger "github.com/luxfi/zapdb"
+	"lux.network/ids"
+	"lux.network/keys"
+	"lux.network/kms/pkg/envelope"
+	"lux.network/kms/pkg/store"
+	"lux.network/log"
+	badger "lux.network/zapdb"
 )
 
 // httpTestClock is the wall-clock the test server pins. Envelopes sign
@@ -46,7 +46,7 @@ var httpTestClock = time.Unix(1_717_200_000, 0)
 // recorderSigner is a SignBackend test double. It RECORDS every
 // delegation so a test can assert the KMS handed the backend the right
 // (validatorID, keyType, message) — it does NOT fake threshold math. The
-// real t-of-n signature correctness lives in luxfi/mpc; this proves only
+// real t-of-n signature correctness lives in lux.network/mpc; this proves only
 // the KMS-side auth + dispatch contract.
 type recorderSigner struct {
 	mu          sync.Mutex

@@ -27,7 +27,7 @@
 // both.
 //
 // All stubs return LUX_NO_BACKEND. The Go-side ops dispatcher (see
-// `crypto/backend.Resolve` in luxfi/crypto and `ops/lattice/lattice.go`
+// `crypto/backend.Resolve` in lux.network/crypto and `ops/lattice/lattice.go`
 // in this module) maps LUX_NO_BACKEND to a per-element CPU fallback,
 // so default-tag binaries remain functionally complete — just slower.
 package capi

@@ -13,14 +13,14 @@ There are two ways to use this fork in your project:
 
 1. Replace the original path in ``go.mod``
 ```
-replace github.com/tyler-smith/go-bip32 => github.com/luxfi/go-bip32 v1.0.0
+replace github.com/tyler-smith/go-bip32 => lux.network/go-bip32 v1.0.0
 ```
 
 2. Import directly via ``go get``
    You can also import this fork directly using:
 
 ```bash
-go get github.com/luxfi/go-bip32
+go get lux.network/go-bip32
 ```
 
 # Original README

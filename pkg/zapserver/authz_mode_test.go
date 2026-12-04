@@ -18,8 +18,8 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/luxfi/ids"
-	"github.com/luxfi/log"
+	"lux.network/ids"
+	"lux.network/log"
 )
 
 // fakeAuthorizer records what it was asked and returns a fixed decision.

@@ -48,7 +48,7 @@ type KeygenRequest struct {
 // pubkey with Keccak256 — that's HOW. The value IS "EVM-runtime
 // account address" — that's WHAT.
 // Wire tags are snake_case to match the mpcd ZAP keygen response
-// (luxfi/mpc pkg/api/server.go KeygenResult: wallet_id / ecdsa_pub_key /
+// (lux.network/mpc pkg/api/server.go KeygenResult: wallet_id / ecdsa_pub_key /
 // eddsa_pub_key / evm_address / btc_address / sol_address). The ZAP path in
 // zap_client.go is the ONLY live decode path for this struct; the REST Client
 // is unused. Do NOT reintroduce camelCase — that silently decoded to an empty
@@ -75,7 +75,7 @@ type KeygenResult struct {
 // SignRequest is the body sent to POST /v1/generate_mpc_sig or through
 // the transaction flow. For validator signing we use the bridge sign endpoint.
 // SignRequest is the KMS→MPC threshold-sign payload. Field names/tags match
-// the mpcd ZAP sign handler (luxfi/mpc pkg/api/zap_kms_server.go
+// the mpcd ZAP sign handler (lux.network/mpc pkg/api/zap_kms_server.go
 // kmsZapSignRequest{vault_id, wallet_id, payload}); mpcd requires vault_id AND
 // wallet_id and reads the message from `payload`. VaultID is the MPC org/vault
 // that owns the wallet — the KMS Manager supplies it from MPC_VAULT_ID.

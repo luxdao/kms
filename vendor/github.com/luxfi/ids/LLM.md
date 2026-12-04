@@ -10,7 +10,7 @@ The `ids` package provides strongly-typed identifiers for the Lux Network. It in
 
 This repo owns the wire-discriminated NodeID surface that the rest of
 the Lux strict-PQ stack binds to. `NodeIDScheme` byte values are
-deliberately kept byte-equal to `luxfi/consensus`'s `SigSchemeID` so a
+deliberately kept byte-equal to `lux.network/consensus`'s `SigSchemeID` so a
 renumber in either enum trips CI.
 
 ### Recent significant commits
@@ -110,7 +110,7 @@ classical chains keep their RIPEMD160 derivation via `NodeIDFromCert`.
 ## Integration with Lux Ecosystem
 
 This package is part of the Lux blockchain ecosystem. See the main documentation at:
-- GitHub: https://github.com/luxfi
+- GitHub: https://github.com/luxdao
 - Docs: https://docs.lux.network
 
 ---

@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	badger "github.com/luxfi/zapdb"
+	badger "lux.network/zapdb"
 )
 
 func testKey(b byte) []byte {

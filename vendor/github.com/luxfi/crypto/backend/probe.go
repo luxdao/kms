@@ -7,8 +7,8 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/luxfi/accel"
-	"github.com/luxfi/crypto/internal/gpuhost"
+	"lux.network/accel"
+	"lux.network/crypto/internal/gpuhost"
 )
 
 // Snapshot is the auditable, side-effect-free view of the backend layer at
@@ -23,7 +23,7 @@ type Snapshot struct {
 	Resolved Backend
 	// CGo reports whether CGO_ENABLED was on at build time.
 	CGo bool
-	// GPU reports whether luxfi/accel found at least one device. Always
+	// GPU reports whether lux.network/accel found at least one device. Always
 	// false when Disabled is true, regardless of the underlying probe.
 	GPU bool
 	// Disabled reflects the GPU_DISABLE operator kill switch.

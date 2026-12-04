@@ -11,7 +11,7 @@ same local network can find each other automatically.
 
 # Quick Start
 
-	import "github.com/luxfi/mdns"
+	import "lux.network/mdns"
 
 	// Create discovery for your service
 	disc := mdns.New("_myservice._tcp", "node-1", 8080,

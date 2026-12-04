@@ -42,7 +42,7 @@
 //   }
 //
 // Same gate, same sentinel, same mode vocabulary as lux/warp,
-// lx/dex, lux/fhe, luxfi/evm.
+// lx/dex, lux/fhe, lux.network/evm.
 
 package zap
 

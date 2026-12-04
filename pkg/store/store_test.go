@@ -4,8 +4,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/luxfi/kms/pkg/keys"
-	badger "github.com/luxfi/zapdb"
+	"lux.network/kms/pkg/keys"
+	badger "lux.network/zapdb"
 )
 
 func testDB(t *testing.T) *badger.DB {

@@ -5,8 +5,8 @@
 package signer
 
 import (
-	"github.com/luxfi/crypto/bls"
-	"github.com/luxfi/vm/components/verify"
+	"lux.network/crypto/bls"
+	"lux.network/vm/components/verify"
 )
 
 // Signer is the interface for a BLS signer.

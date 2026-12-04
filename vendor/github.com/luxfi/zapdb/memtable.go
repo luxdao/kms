@@ -22,9 +22,9 @@ import (
 	"sync"
 	"sync/atomic"
 
-	"github.com/luxfi/zapdb/pb"
-	"github.com/luxfi/zapdb/skl"
-	"github.com/luxfi/zapdb/y"
+	"lux.network/zapdb/pb"
+	"lux.network/zapdb/skl"
+	"lux.network/zapdb/y"
 	"github.com/dgraph-io/ristretto/v2/z"
 )
 

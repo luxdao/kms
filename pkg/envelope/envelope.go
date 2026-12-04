@@ -25,7 +25,7 @@
 //	  "sig":   "base64(ML-DSA-65 sig)"         // over the digest below
 //	}
 //
-// Signed digest (see luxfi/keys.envelopeDigest):
+// Signed digest (see lux.network/keys.envelopeDigest):
 //
 //	SHAKE256("lux-svc-envelope-v1" || FullDigest || canonical(env))
 //
@@ -54,7 +54,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/luxfi/ids"
+	"lux.network/ids"
 	"golang.org/x/crypto/sha3"
 )
 
@@ -75,12 +75,12 @@ var ErrReplay = errors.New("envelope: replay-detected")
 // one, or arrived over a channel that has none.
 var ErrChannel = errors.New("envelope: wrong channel")
 
-// (package envelope is intentionally decoupled from luxfi/keys — see
+// (package envelope is intentionally decoupled from lux.network/keys — see
 // VerifierFunc / Signer — so the kms zapclient can take a Signer
 // without re-introducing the keys ↔ zapclient cycle.)
 
 // Signer is the surface envelope.Build needs to produce a signature.
-// luxfi/keys.ServiceIdentity satisfies it. Callers that hold a
+// lux.network/keys.ServiceIdentity satisfies it. Callers that hold a
 // *keys.ServiceIdentity can pass it directly. Tests inject fakes.
 //
 // envelope-side note: this interface is intentionally NOT keys-tied
@@ -89,7 +89,7 @@ var ErrChannel = errors.New("envelope: wrong channel")
 type Signer interface {
 	// Sign returns the ML-DSA-65 signature over the SHAKE256 digest
 	// the verifier reconstructs. The implementation MUST bind the
-	// caller's FullDigest into the prehash (luxfi/keys does this in
+	// caller's FullDigest into the prehash (lux.network/keys does this in
 	// ServiceIdentity.Sign).
 	Sign(envelope []byte) ([]byte, error)
 }
@@ -195,13 +195,13 @@ func Parse(raw []byte) (*Envelope, error) {
 }
 
 // VerifierFunc is the surface envelope.Verify needs to validate an
-// ML-DSA-65 signature. luxfi/keys provides the canonical impl
+// ML-DSA-65 signature. lux.network/keys provides the canonical impl
 // (keys.VerifyServiceEnvelope); envelope keeps the dependency
 // inverted so it doesn't import keys.
 //
 // The Verifier MUST bind fullDigest into the signed prehash (the
 // envelope canonical bytes alone are NOT enough — see
-// luxfi/keys.VerifyServiceEnvelope).
+// lux.network/keys.VerifyServiceEnvelope).
 type VerifierFunc func(pubKey []byte, fullDigest ids.FullDigest, signedBytes, sig []byte) error
 
 // EnvelopeDomain is the customisation prefix mixed into every

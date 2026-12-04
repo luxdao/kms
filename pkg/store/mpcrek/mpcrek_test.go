@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/luxfi/kms/pkg/mpc"
+	"lux.network/kms/pkg/mpc"
 )
 
 // fakeDecrypter answers a reveal without a ring.

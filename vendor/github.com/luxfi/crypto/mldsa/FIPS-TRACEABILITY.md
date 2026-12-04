@@ -1,13 +1,13 @@
-# FIPS 204 Traceability — `luxfi/crypto/mldsa`
+# FIPS 204 Traceability — `lux.network/crypto/mldsa`
 
 This document maps every parameter set, function, and wire structure in
-`github.com/luxfi/crypto/mldsa` to the corresponding section of
+`lux.network/crypto/mldsa` to the corresponding section of
 **FIPS 204 (Module-Lattice-Based Digital Signature Standard)**, published
 by NIST in August 2024.
 
 > **Status:** all three parameter sets (ML-DSA-44/65/87) are FIPS-204-
 > conformant in the per-validator (single-party) sign+verify path. The
-> threshold variant lives in `luxfi/threshold/protocols/mldsa` and is
+> threshold variant lives in `lux.network/threshold/protocols/mldsa` and is
 > research-preview, not FIPS-conformant (no signer yet).
 
 ## Parameter sets — FIPS 204 §4 (Table 1)
@@ -68,7 +68,7 @@ side never consumes them.
 `c/ref/nistkat/responses/` (run the C generator, commit the `.rsp`),
 add a `nist_kat_test.go` that parses the format and asserts every
 keygen + sign matches. Tracked as a 1-day fix in
-`luxfi/threshold/protocols/mldsa/README.md` § "Gap to solid and done".
+`lux.network/threshold/protocols/mldsa/README.md` § "Gap to solid and done".
 
 ## Constant-time considerations — FIPS 204 §3.3.1
 
@@ -92,8 +92,8 @@ lands and needs CT validation under its own per-party sign path.
 ## Cross-references
 
 - FIPS 204: <https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.204.pdf>
-- Per-validator usage: `luxfi/warp` `MLDSACertSet` (one signature per validator, no aggregation primitive)
-- Bridge profile constants: `luxfi/bridge/profile.go` (`SchemeMLDSA65`, `SchemeMLDSA87`, `AuthMLDSA87`, `AuthMultisigMLDSA`)
-- Research-preview threshold scaffold: `luxfi/threshold/protocols/mldsa`
-- Magnetar (FIPS 205 SLH-DSA) sibling for hash-based PQ: `luxfi/magnetar`
-- ML-KEM (FIPS 203, transport) sibling: `luxfi/crypto/mlkem`
+- Per-validator usage: `lux.network/warp` `MLDSACertSet` (one signature per validator, no aggregation primitive)
+- Bridge profile constants: `lux.network/bridge/profile.go` (`SchemeMLDSA65`, `SchemeMLDSA87`, `AuthMLDSA87`, `AuthMultisigMLDSA`)
+- Research-preview threshold scaffold: `lux.network/threshold/protocols/mldsa`
+- Magnetar (FIPS 205 SLH-DSA) sibling for hash-based PQ: `lux.network/magnetar`
+- ML-KEM (FIPS 203, transport) sibling: `lux.network/crypto/mlkem`

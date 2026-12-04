@@ -13,7 +13,7 @@ This document narrates the original Dec 2025 implementation timeline. All work w
 - ipa: scalar-blinded MSM for prover side (#205 follow-up)
 - verkle: implement BatchProof / VerifyBatch / ErrBatchLengthMismatch (#237)
 - banderwagon import path sweep (ipa, verkle, go-verkle module bump)
-- verkle: route through luxfi/go-verkle via go.mod replace
+- verkle: route through lux.network/go-verkle via go.mod replace
 
 ---
 
@@ -50,7 +50,7 @@ Each of these four primitives needs to live in-process for performance reasons, 
 
 Wired the canonical `lux/crypto/banderwagon` package as the import target across the verkle implementation: 10 imports rewritten across 9 files. After this pass there is a single banderwagon home and all dependents follow it.
 
-- Re-published as: `feat(verkle): integrate luxfi/crypto/banderwagon canonical` (`6ac1aa42e28330f5fe92f6fa6fb060d59366582f`)
+- Re-published as: `feat(verkle): integrate lux.network/crypto/banderwagon canonical` (`6ac1aa42e28330f5fe92f6fa6fb060d59366582f`)
 - Re-published as: `merge: verkle-banderwagon-integrated-2026-04-27` (`b9400925faf05a8e8533b640a5fd9d71a379672d`)
 - Key paths: `verkle/*.go` (10 import rewrites)
 

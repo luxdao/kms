@@ -6,7 +6,7 @@ package constants
 import (
 	"sync"
 
-	"github.com/luxfi/ids"
+	"lux.network/ids"
 )
 
 // ChainConfig holds the chain IDs for a specific network.

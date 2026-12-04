@@ -13,9 +13,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/luxfi/zapdb/options"
-	"github.com/luxfi/zapdb/table"
-	"github.com/luxfi/zapdb/y"
+	"lux.network/zapdb/options"
+	"lux.network/zapdb/table"
+	"lux.network/zapdb/y"
 	"github.com/dgraph-io/ristretto/v2/z"
 )
 

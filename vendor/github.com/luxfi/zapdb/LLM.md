@@ -1,7 +1,7 @@
 # LLM.md - Hanzo Zapdb
 
 ## Overview
-Go module: github.com/luxfi/zapdb/v4
+Go module: lux.network/zapdb/v4
 
 ## Tech Stack
 - **Language**: Go

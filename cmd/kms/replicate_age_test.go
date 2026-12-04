@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/luxfi/age"
+	"lux.network/age"
 )
 
 // The replicator encrypts only when it is HANDED a recipient. Reading the

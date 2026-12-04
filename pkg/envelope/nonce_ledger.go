@@ -51,7 +51,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/luxfi/ids"
+	"lux.network/ids"
 )
 
 // NonceLedger is the contract the envelope verifier talks to. Production

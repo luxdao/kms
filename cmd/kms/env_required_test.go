@@ -19,8 +19,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/luxfi/kms/pkg/store"
-	badger "github.com/luxfi/zapdb"
+	"lux.network/kms/pkg/store"
+	badger "lux.network/zapdb"
 )
 
 func newTestSecretStore(t *testing.T) *store.SecretStore {

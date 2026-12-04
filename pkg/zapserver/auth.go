@@ -29,8 +29,8 @@ import (
 	"encoding/json"
 	"time"
 
-	"github.com/luxfi/keys"
-	"github.com/luxfi/kms/pkg/envelope"
+	"lux.network/keys"
+	"lux.network/kms/pkg/envelope"
 )
 
 // Envelope re-exports the canonical wire shape.

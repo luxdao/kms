@@ -4,7 +4,7 @@
 package bls
 
 // BatchThreshold is the minimum batch length at which BatchVerify will try
-// to dispatch through github.com/luxfi/accel. Below this threshold the
+// to dispatch through lux.network/accel. Below this threshold the
 // scalar Verify path is faster (PCIe round-trip dominates).
 var BatchThreshold = 64
 

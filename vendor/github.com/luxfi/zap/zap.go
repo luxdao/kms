@@ -53,7 +53,7 @@ const (
 	//
 	//   Version2 — v3 platformvm schema (TxKind discriminator at byte 0, all
 	//              other fields shifted by +1). This is what every Wrap*Tx in
-	//              luxfi/node/vms/platformvm/txs/zap_native expects.
+	//              lux.network/node/vms/platformvm/txs/zap_native expects.
 	//
 	// Version (the bare constant) is the CURRENT wire version emitted by
 	// NewBuilder. It tracks Version2; Version1 is preserved only for legacy
@@ -144,7 +144,7 @@ func Parse(data []byte) (*Message, error) {
 }
 
 // Version returns the wire version of the message (Version1 or Version2).
-// Wrap*Tx accessors in luxfi/node/vms/platformvm/txs/zap_native gate on
+// Wrap*Tx accessors in lux.network/node/vms/platformvm/txs/zap_native gate on
 // Version2 to reject v1-vs-v2 cross-schema confusion (RED-MEDIUM-1).
 func (m *Message) Version() uint16 {
 	return binary.LittleEndian.Uint16(m.data[4:6])

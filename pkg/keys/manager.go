@@ -6,7 +6,7 @@ import (
 	"log"
 	"time"
 
-	"github.com/luxfi/kms/pkg/mpc"
+	"lux.network/kms/pkg/mpc"
 )
 
 // Store is the interface the manager uses to persist key metadata.

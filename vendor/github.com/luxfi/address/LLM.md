@@ -1,7 +1,7 @@
 # Hanzo Address
 
 ## Overview
-Go module: github.com/luxfi/address
+Go module: lux.network/address
 
 ## Tech Stack
 - **Language**: Go

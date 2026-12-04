@@ -9,7 +9,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/luxfi/zap/handshake"
+	"lux.network/zap/handshake"
 )
 
 // WrapPQ wraps an established net.Conn with ZAP-PQ-v1 AEAD framing

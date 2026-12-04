@@ -17,7 +17,7 @@ A high-performance, zero-allocation structured logging library for the Lux ecosy
 ## Installation
 
 ```bash
-go get github.com/luxfi/logger
+go get lux.network/logger
 ```
 
 ## Quick Start
@@ -25,7 +25,7 @@ go get github.com/luxfi/logger
 ### Chaining API
 
 ```go
-import "github.com/luxfi/logger/log"
+import "lux.network/logger/log"
 
 // Simple logging
 log.Info().Msg("hello world")
@@ -43,7 +43,7 @@ log.Logger = log.Output(os.Stdout).With().Timestamp().Logger()
 ### Traditional API (geth-compatible)
 
 ```go
-import "github.com/luxfi/logger"
+import "lux.network/logger"
 
 // Simple logging
 logger.Info("hello world")
@@ -75,7 +75,7 @@ BenchmarkLogFieldType/Time   69632661    18.13 ns/op     0 B/op   0 allocs/op
 
 | Library | Time | Bytes | Allocs |
 |---------|------|-------|--------|
-| **luxfi/logger** | 8 ns/op | 0 B/op | 0 allocs/op |
+| **lux.network/logger** | 8 ns/op | 0 B/op | 0 allocs/op |
 | zerolog | 19 ns/op | 0 B/op | 0 allocs/op |
 | zap | 236 ns/op | 0 B/op | 0 allocs/op |
 | logrus | 1244 ns/op | 1505 B/op | 27 allocs/op |
@@ -189,8 +189,8 @@ log := logger.New(os.Stdout).Hook(SeverityHook{})
 
 ## Sub-packages
 
-- `github.com/luxfi/logger` - Core package with traditional API
-- `github.com/luxfi/logger/log` - Global logger with chaining API
+- `lux.network/logger` - Core package with traditional API
+- `lux.network/logger/log` - Global logger with chaining API
 
 ## Why not just use zerolog?
 

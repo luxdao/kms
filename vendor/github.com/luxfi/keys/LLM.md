@@ -7,8 +7,8 @@ Go package for Lux blockchain - keys
 ## Package Information
 
 - **Type**: go
-- **Module**: github.com/luxfi/keys
-- **Repository**: github.com/luxfi/keys
+- **Module**: lux.network/keys
+- **Repository**: lux.network/keys
 
 ## Directory Structure
 
@@ -60,7 +60,7 @@ go test -v ./...
 ## Integration with Lux Ecosystem
 
 This package is part of the Lux blockchain ecosystem. See the main documentation at:
-- GitHub: https://github.com/luxfi
+- GitHub: https://github.com/luxdao
 - Docs: https://docs.lux.network
 
 ---

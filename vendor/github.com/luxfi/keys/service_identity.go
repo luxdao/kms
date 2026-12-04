@@ -20,7 +20,7 @@
 // 9000 is the SLIP-0044 coin-type for Lux P/X (same value the wallet
 // uses for staking and platform-chain HD derivation — see ~/work/lux/wallet
 // /apps/web/src/lib/derive.ts and ~/work/lux/cli/cmd/keycmd). 0x42 is the
-// canonical ML-DSA-65 NodeID scheme byte from luxfi/ids — the same scheme
+// canonical ML-DSA-65 NodeID scheme byte from lux.network/ids — the same scheme
 // validator NodeIDs use under strict-PQ.
 //
 // serviceIndex is BIP-32-hardened from servicePath:
@@ -54,11 +54,11 @@ import (
 	"errors"
 	"fmt"
 
-	mldsa "github.com/luxfi/crypto/mldsa"
-	secp "github.com/luxfi/crypto/secp256k1"
-	bip32 "github.com/luxfi/go-bip32"
-	bip39 "github.com/luxfi/go-bip39"
-	"github.com/luxfi/ids"
+	mldsa "lux.network/crypto/mldsa"
+	secp "lux.network/crypto/secp256k1"
+	bip32 "lux.network/go-bip32"
+	bip39 "lux.network/go-bip39"
+	"lux.network/ids"
 	"golang.org/x/crypto/hkdf"
 	"golang.org/x/crypto/sha3"
 )
@@ -385,7 +385,7 @@ func mustHashChainID(seed string) ids.ID {
 
 // leftEncode is the SP 800-185 §2.3.1 left_encode operation. Kept
 // local so service_identity.go has no cross-package dependency on
-// luxfi/ids's private helpers — same byte-for-byte algorithm.
+// lux.network/ids's private helpers — same byte-for-byte algorithm.
 func leftEncode(x uint64) []byte {
 	if x == 0 {
 		return []byte{0x01, 0x00}

@@ -15,11 +15,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/luxfi/kms/pkg/store"
-	"github.com/luxfi/kms/pkg/zapclient"
-	"github.com/luxfi/log"
-	"github.com/luxfi/zap"
-	badger "github.com/luxfi/zapdb"
+	"lux.network/kms/pkg/store"
+	"lux.network/kms/pkg/zapclient"
+	"lux.network/log"
+	"lux.network/zap"
+	badger "lux.network/zapdb"
 )
 
 // bootListServer is bootServer with a caller-supplied seed set, so a test can

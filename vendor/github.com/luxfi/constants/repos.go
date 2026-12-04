@@ -42,16 +42,16 @@ const (
 
 // Docker images
 const (
-	NodeDockerImage = "luxfi/luxd"
-	EVMDockerImage  = "luxfi/evm"
+	NodeDockerImage = "lux.network/luxd"
+	EVMDockerImage  = "lux.network/evm"
 )
 
 // Git URLs
 const (
-	NodeGitURL      = "https://github.com/luxfi/node"
-	EVMGitURL       = "https://github.com/luxfi/evm"
-	NetrunnerGitURL = "https://github.com/luxfi/netrunner"
-	CLIGitURL       = "https://github.com/luxfi/cli"
+	NodeGitURL      = "https://github.com/luxdao/node"
+	EVMGitURL       = "https://github.com/luxdao/evm"
+	NetrunnerGitURL = "https://github.com/luxdao/netrunner"
+	CLIGitURL       = "https://github.com/luxdao/cli"
 )
 
 // Environment variables for binary paths

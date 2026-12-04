@@ -45,8 +45,8 @@ const (
 	GithubAPITokenEnvVarName = "LUX_CLI_GITHUB_TOKEN"
 
 	// LPM / CLI dependency URLs
-	DefaultLuxPackage      = "luxfi/plugins-core"
-	CLIMinVersionURL       = "https://raw.githubusercontent.com/luxfi/cli/main/min-version.json"
+	DefaultLuxPackage      = "lux.network/plugins-core"
+	CLIMinVersionURL       = "https://raw.githubusercontent.com/luxdao/cli/main/min-version.json"
 	CLILatestDependencyURL = CLIMinVersionURL
 	LuxdCompatibilityURL   = LuxCompatibilityURL
 
@@ -156,7 +156,7 @@ const (
 	EVMInstallDir     = "evm"
 	WarpDir           = "warp"
 	WarpBranch        = "main"
-	WarpURL           = "https://github.com/luxfi/warp.git"
+	WarpURL           = "https://github.com/luxdao/warp.git"
 	VMDir             = "vms"
 
 	// CLI-specific directories (not in shared constants)
@@ -180,8 +180,8 @@ const (
 	SkipUpdateFlag = "skip-update-check"
 
 	// CLI install URL
-	CliInstallationURL     = "https://raw.githubusercontent.com/luxfi/cli/main/scripts/install.sh"
-	EVMRPCCompatibilityURL = "https://raw.githubusercontent.com/luxfi/evm/main/compatibility.json"
+	CliInstallationURL     = "https://raw.githubusercontent.com/luxdao/cli/main/scripts/install.sh"
+	EVMRPCCompatibilityURL = "https://raw.githubusercontent.com/luxdao/evm/main/compatibility.json"
 
 	// Default node RPC URL
 	DefaultNodeRunURL = "http://127.0.0.1:9630"

@@ -1,4 +1,4 @@
-# luxfi/kms — MPC-backed KMS server (headless, no React UI)
+# lux.network/kms — MPC-backed KMS server (headless, no React UI)
 # lux-kms: Go + sqlcipher + MPC/ZAP. One service, one API surface (/v1/kms/*)
 # stage so emulated cross-platform builds (M-series Mac → linux/amd64) don't
 # trip QEMU's esbuild crash.
@@ -9,7 +9,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     libsqlcipher-dev gcc libc6-dev pkg-config git ca-certificates \
     && rm -rf /var/lib/apt/lists/*
 
-# No GOPRIVATE — luxfi/hanzoai Go modules are PUBLIC; resolve via public proxy +
+# No GOPRIVATE — lux.network/hanzoai Go modules are PUBLIC; resolve via public proxy +
 # sumdb (immutable). GOPRIVATE would route `direct` and re-poison go.sum.
 # Every module in this graph is public, so nothing is fetched from the git host
 # and the build needs no credential.
@@ -17,7 +17,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 WORKDIR /build
 COPY go.mod go.sum ./
 # GOSUMDB=off: luxfi first-party tags are periodically force-republished during the
-# ongoing ecosystem re-tag (e.g. luxfi/vm), so immutable sum.golang.org lags the
+# ongoing ecosystem re-tag (e.g. lux.network/vm), so immutable sum.golang.org lags the
 # proxy and rejects the current bits. Trust the proxy/authed-git source and record
 # what is really fetched — integrity is still enforced against the regenerated
 # go.sum (regenerate-not-bypass). Mirrors the main Dockerfile.

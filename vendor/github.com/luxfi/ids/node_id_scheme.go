@@ -63,7 +63,7 @@ const (
 
 	// NodeIDSchemeMLDSA65 is the canonical strict-PQ NodeID scheme. The
 	// matching identity signature scheme is SigSchemeMLDSA65 in
-	// luxfi/consensus/config.
+	// lux.network/consensus/config.
 	NodeIDSchemeMLDSA65 NodeIDScheme = 0x42
 
 	// NodeIDSchemeMLDSA87 is the high-value strict-PQ NodeID scheme used

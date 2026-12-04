@@ -7,8 +7,8 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/luxfi/crypto/mldsa"
-	"github.com/luxfi/zap/handshake"
+	"lux.network/crypto/mldsa"
+	"lux.network/zap/handshake"
 	"golang.org/x/crypto/sha3"
 )
 

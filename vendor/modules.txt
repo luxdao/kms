@@ -107,117 +107,117 @@ github.com/klauspost/cpuid/v2
 # github.com/klauspost/crc32 v1.3.0
 ## explicit; go 1.23.0
 github.com/klauspost/crc32
-# github.com/luxfi/accel v1.2.4
+# lux.network/accel v1.2.4
 ## explicit; go 1.26.4
-github.com/luxfi/accel
-github.com/luxfi/accel/internal/capi
-# github.com/luxfi/address v1.1.1
+lux.network/accel
+lux.network/accel/internal/capi
+# lux.network/address v1.1.1
 ## explicit; go 1.26.4
-github.com/luxfi/address
-# github.com/luxfi/age v1.6.0
+lux.network/address
+# lux.network/age v1.6.0
 ## explicit; go 1.26.4
-github.com/luxfi/age
-github.com/luxfi/age/internal/bech32
-github.com/luxfi/age/internal/format
-github.com/luxfi/age/internal/stream
-# github.com/luxfi/cache v1.3.1
+lux.network/age
+lux.network/age/internal/bech32
+lux.network/age/internal/format
+lux.network/age/internal/stream
+# lux.network/cache v1.3.1
 ## explicit; go 1.26.4
-github.com/luxfi/cache
-github.com/luxfi/cache/lru
-# github.com/luxfi/constants v1.6.2
+lux.network/cache
+lux.network/cache/lru
+# lux.network/constants v1.6.2
 ## explicit; go 1.26.4
-github.com/luxfi/constants
-# github.com/luxfi/container v0.2.1
+lux.network/constants
+# lux.network/container v0.2.1
 ## explicit; go 1.26.4
-github.com/luxfi/container
-# github.com/luxfi/crypto v1.20.5
+lux.network/container
+# lux.network/crypto v1.20.5
 ## explicit; go 1.26.4
-github.com/luxfi/crypto
-github.com/luxfi/crypto/backend
-github.com/luxfi/crypto/bls
-github.com/luxfi/crypto/bls/signer/localsigner
-github.com/luxfi/crypto/cb58
-github.com/luxfi/crypto/common
-github.com/luxfi/crypto/encryption
-github.com/luxfi/crypto/hash
-github.com/luxfi/crypto/internal/gpuhost
-github.com/luxfi/crypto/mldsa
-github.com/luxfi/crypto/mlkem
-github.com/luxfi/crypto/rlp
-github.com/luxfi/crypto/secp256k1
-github.com/luxfi/crypto/secp256k1/libsecp256k1/include
-github.com/luxfi/crypto/secp256k1/libsecp256k1/src
-github.com/luxfi/crypto/secp256k1/libsecp256k1/src/modules/recovery
-github.com/luxfi/crypto/secret
-# github.com/luxfi/formatting v1.1.1
+lux.network/crypto
+lux.network/crypto/backend
+lux.network/crypto/bls
+lux.network/crypto/bls/signer/localsigner
+lux.network/crypto/cb58
+lux.network/crypto/common
+lux.network/crypto/encryption
+lux.network/crypto/hash
+lux.network/crypto/internal/gpuhost
+lux.network/crypto/mldsa
+lux.network/crypto/mlkem
+lux.network/crypto/rlp
+lux.network/crypto/secp256k1
+lux.network/crypto/secp256k1/libsecp256k1/include
+lux.network/crypto/secp256k1/libsecp256k1/src
+lux.network/crypto/secp256k1/libsecp256k1/src/modules/recovery
+lux.network/crypto/secret
+# lux.network/formatting v1.1.1
 ## explicit; go 1.26.4
-github.com/luxfi/formatting
-# github.com/luxfi/geth v1.20.1
+lux.network/formatting
+# lux.network/geth v1.20.1
 ## explicit; go 1.26.4
-github.com/luxfi/geth/common
-github.com/luxfi/geth/common/hexutil
-# github.com/luxfi/go-bip32 v1.1.0
+lux.network/geth/common
+lux.network/geth/common/hexutil
+# lux.network/go-bip32 v1.1.0
 ## explicit; go 1.26.4
-github.com/luxfi/go-bip32
-# github.com/luxfi/go-bip39 v1.2.0
+lux.network/go-bip32
+# lux.network/go-bip39 v1.2.0
 ## explicit; go 1.26.4
-github.com/luxfi/go-bip39
-github.com/luxfi/go-bip39/wordlists
-# github.com/luxfi/ids v1.3.2
+lux.network/go-bip39
+lux.network/go-bip39/wordlists
+# lux.network/ids v1.3.2
 ## explicit; go 1.26.4
-github.com/luxfi/ids
-# github.com/luxfi/keys v1.4.1
+lux.network/ids
+# lux.network/keys v1.4.1
 ## explicit; go 1.26.4
-github.com/luxfi/keys
-# github.com/luxfi/log v1.4.3
+lux.network/keys
+# lux.network/log v1.4.3
 ## explicit; go 1.26.3
-github.com/luxfi/log
-github.com/luxfi/log/internal/json
-# github.com/luxfi/math v1.5.1
+lux.network/log
+lux.network/log/internal/json
+# lux.network/math v1.5.1
 ## explicit; go 1.26.4
-github.com/luxfi/math
-github.com/luxfi/math/heap
-github.com/luxfi/math/linked
-github.com/luxfi/math/set
-# github.com/luxfi/math/big v0.1.0
+lux.network/math
+lux.network/math/heap
+lux.network/math/linked
+lux.network/math/set
+# lux.network/math/big v0.1.0
 ## explicit; go 1.24.0
-github.com/luxfi/math/big
-# github.com/luxfi/mdns v0.1.1
+lux.network/math/big
+# lux.network/mdns v0.1.1
 ## explicit; go 1.26.3
-github.com/luxfi/mdns
-# github.com/luxfi/metric v1.8.1
+lux.network/mdns
+# lux.network/metric v1.8.1
 ## explicit; go 1.26.4
-github.com/luxfi/metric
-github.com/luxfi/metric/client
-# github.com/luxfi/mock v0.1.1
+lux.network/metric
+lux.network/metric/client
+# lux.network/mock v0.1.1
 ## explicit; go 1.25.5
-github.com/luxfi/mock/gomock
-# github.com/luxfi/protocol v0.0.2
+lux.network/mock/gomock
+# lux.network/protocol v0.0.2
 ## explicit; go 1.25.5
-github.com/luxfi/protocol/p/signer
-# github.com/luxfi/sampler v1.1.0
+lux.network/protocol/p/signer
+# lux.network/sampler v1.1.0
 ## explicit; go 1.26.3
-github.com/luxfi/sampler
-# github.com/luxfi/tls v1.1.1
+lux.network/sampler
+# lux.network/tls v1.1.1
 ## explicit; go 1.26.4
-github.com/luxfi/tls
-# github.com/luxfi/vm v1.3.2
+lux.network/tls
+# lux.network/vm v1.3.2
 ## explicit; go 1.26.4
-github.com/luxfi/vm/components/verify
-# github.com/luxfi/zap v1.2.6
+lux.network/vm/components/verify
+# lux.network/zap v1.2.6
 ## explicit; go 1.26.4
-github.com/luxfi/zap
-github.com/luxfi/zap/handshake
-# github.com/luxfi/zapdb v1.10.0
+lux.network/zap
+lux.network/zap/handshake
+# lux.network/zapdb v1.10.0
 ## explicit; go 1.26.1
-github.com/luxfi/zapdb
-github.com/luxfi/zapdb/fb
-github.com/luxfi/zapdb/options
-github.com/luxfi/zapdb/pb
-github.com/luxfi/zapdb/skl
-github.com/luxfi/zapdb/table
-github.com/luxfi/zapdb/trie
-github.com/luxfi/zapdb/y
+lux.network/zapdb
+lux.network/zapdb/fb
+lux.network/zapdb/options
+lux.network/zapdb/pb
+lux.network/zapdb/skl
+lux.network/zapdb/table
+lux.network/zapdb/trie
+lux.network/zapdb/y
 # github.com/mattn/go-colorable v0.1.15
 ## explicit; go 1.18
 github.com/mattn/go-colorable

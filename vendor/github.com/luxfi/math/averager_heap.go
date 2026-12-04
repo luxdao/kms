@@ -4,7 +4,7 @@
 package math
 
 import (
-	"github.com/luxfi/math/heap"
+	"lux.network/math/heap"
 )
 
 // AveragerHeap maintains a heap of the averagers keyed by a comparable type.

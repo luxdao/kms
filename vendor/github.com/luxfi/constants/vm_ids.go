@@ -6,8 +6,8 @@ package constants
 import (
 	"encoding/binary"
 
-	"github.com/luxfi/crypto/hash"
-	"github.com/luxfi/ids"
+	"lux.network/crypto/hash"
+	"lux.network/ids"
 )
 
 const (
@@ -74,7 +74,7 @@ var (
 // mainnet state remains valid; all other networks get a hash-derived ID.
 //
 // Layout of the preimage: 12-byte ASCII "lux asset id" || 4-byte big-endian
-// networkID. Hashed with SHA-256 (luxfi/crypto/hash) for a uniform 32-byte ID.
+// networkID. Hashed with SHA-256 (lux.network/crypto/hash) for a uniform 32-byte ID.
 //
 // The name uses "UTXO" (the technical category) not "LUX" (the brand) so
 // the API stays consistent with UTXO_ASSET_ID and stays brand-neutral —

@@ -1,4 +1,4 @@
-// Package zapserver exposes the KMS Secret store over luxfi/zap.
+// Package zapserver exposes the KMS Secret store over lux.network/zap.
 //
 // Wire format per request: opcode(2 LE) || envelope JSON.
 // Response: 1-byte status (0x00 ok, 0x01 not found, 0x02 error,
@@ -36,13 +36,13 @@ import (
 	"sync"
 	"time"
 
-	"github.com/luxfi/keys"
-	"github.com/luxfi/kms/pkg/envelope"
-	"github.com/luxfi/kms/pkg/secret"
-	"github.com/luxfi/kms/pkg/store"
-	kmszap "github.com/luxfi/kms/pkg/zap"
-	"github.com/luxfi/log"
-	"github.com/luxfi/zap"
+	"lux.network/keys"
+	"lux.network/kms/pkg/envelope"
+	"lux.network/kms/pkg/secret"
+	"lux.network/kms/pkg/store"
+	kmszap "lux.network/kms/pkg/zap"
+	"lux.network/log"
+	"lux.network/zap"
 )
 
 const (
@@ -51,7 +51,7 @@ const (
 	OpSecretList   uint16 = 0x0042
 	OpSecretDelete uint16 = 0x0043
 
-	// Threshold key ops. Dispatched to the SignBackend (luxfi/mpc
+	// Threshold key ops. Dispatched to the SignBackend (lux.network/mpc
 	// t-of-n cluster). Exposed on the HTTP /v1/sdk surface; the KMS
 	// process never holds full key material.
 	OpSign   uint16 = 0x0050
@@ -77,7 +77,7 @@ type Server struct {
 	// OpVerify. nil ⇒ the sign/verify ops return a clear "signing not
 	// configured" (mirrors the fail-open MPC posture of the key
 	// routes). The KMS never holds full key material — the backend
-	// delegates to the luxfi/mpc t-of-n cluster.
+	// delegates to the lux.network/mpc t-of-n cluster.
 	signer SignBackend
 	log    log.Logger
 	now    func() time.Time
@@ -112,9 +112,9 @@ type Config struct {
 	// Signer is the optional threshold-signing backend for the OpSign /
 	// OpVerify ops on the /v1/sdk surface. nil ⇒ sign/verify return
 	// statusError("signing not configured"). Never holds full key
-	// material; delegates to luxfi/mpc.
+	// material; delegates to lux.network/mpc.
 	Signer SignBackend
-	// Logger is the luxfi/log Logger. nil falls back to the package
+	// Logger is the lux.network/log Logger. nil falls back to the package
 	// root logger (log.Root()).
 	Logger log.Logger
 	// Now is the wall-clock used for envelope freshness checks. nil

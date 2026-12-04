@@ -9,7 +9,7 @@ import (
 	"crypto/rand"
 	"errors"
 
-	"github.com/luxfi/crypto/secret"
+	"lux.network/crypto/secret"
 	blst "github.com/supranational/blst/bindings/go"
 )
 

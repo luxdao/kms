@@ -6,7 +6,7 @@
 //
 // What this proves:
 //
-//  1. A client built with a mnemonic-derived ServiceIdentity (luxfi/keys)
+//  1. A client built with a mnemonic-derived ServiceIdentity (lux.network/keys)
 //     signs every envelope with ML-DSA-65.
 //  2. The kmsd verifies the envelope, asks the ConsensusAuthorizer (an
 //     in-process Polaris-cert-attested validator set), and dispatches
@@ -14,7 +14,7 @@
 //  3. Identities outside the validator set are rejected at the wire
 //     with statusForbid.
 //  4. The full chain — handshake → envelope sign → consensus check →
-//     secret release — works under a real luxfi/zap Node.
+//     secret release — works under a real lux.network/zap Node.
 //
 // This is the "spin up a luxd, mock-or-real Polaris cert authorization,
 // kmsd with consensus pointer, kmsclient with mnemonic" gate from the
@@ -31,17 +31,17 @@ import (
 	"testing"
 	"time"
 
-	"github.com/luxfi/ids"
-	"github.com/luxfi/keys"
-	"github.com/luxfi/kms/pkg/envelope"
-	"github.com/luxfi/kms/pkg/store"
-	"github.com/luxfi/kms/pkg/zapclient"
-	"github.com/luxfi/log"
-	"github.com/luxfi/zap"
-	badger "github.com/luxfi/zapdb"
+	"lux.network/ids"
+	"lux.network/keys"
+	"lux.network/kms/pkg/envelope"
+	"lux.network/kms/pkg/store"
+	"lux.network/kms/pkg/zapclient"
+	"lux.network/log"
+	"lux.network/zap"
+	badger "lux.network/zapdb"
 )
 
-// bootConsensusNativeServer spins up a real luxfi/zap.Node backed by
+// bootConsensusNativeServer spins up a real lux.network/zap.Node backed by
 // an InProcessAuthorizer whose Validator + Operator authorities are
 // caller-supplied. Same shape as the boot path on prod (kmsd) — only
 // the authority data is in-memory instead of luxd-RPC sourced.

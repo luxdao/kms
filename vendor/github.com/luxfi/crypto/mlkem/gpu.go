@@ -4,9 +4,9 @@
 package mlkem
 
 import (
-	"github.com/luxfi/accel"
-	"github.com/luxfi/crypto/backend"
-	"github.com/luxfi/crypto/internal/gpuhost"
+	"lux.network/accel"
+	"lux.network/crypto/backend"
+	"lux.network/crypto/internal/gpuhost"
 )
 
 // accel publishes Kyber768 batch kernels — the closest match to ML-KEM-768.

@@ -4,7 +4,7 @@ import (
 	"errors"
 	"io"
 	
-	"github.com/luxfi/crypto/common"
+	"lux.network/crypto/common"
 )
 
 // GenerateKeyPairDRY generates a key pair using DRY principles

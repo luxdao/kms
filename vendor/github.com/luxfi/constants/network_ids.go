@@ -9,8 +9,8 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/luxfi/ids"
-	"github.com/luxfi/math/set"
+	"lux.network/ids"
+	"lux.network/math/set"
 )
 
 // Const variables to be exported

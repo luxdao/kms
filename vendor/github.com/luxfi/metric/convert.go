@@ -5,7 +5,7 @@
 
 package metric
 
-import dto "github.com/luxfi/metric/client"
+import dto "lux.network/metric/client"
 
 // DTOToNative converts wire MetricFamily slice to native MetricFamily slice.
 // This is used at the RPC boundary when receiving metrics from gRPC.

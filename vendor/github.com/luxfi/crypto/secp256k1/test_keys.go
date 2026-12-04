@@ -3,7 +3,7 @@
 
 package secp256k1
 
-import "github.com/luxfi/crypto/cb58"
+import "lux.network/crypto/cb58"
 
 // TestKeys returns a set of test keys for testing purposes
 func TestKeys() []*PrivateKey {

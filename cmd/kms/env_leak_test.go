@@ -24,7 +24,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/luxfi/kms/pkg/store"
+	"lux.network/kms/pkg/store"
 )
 
 // A sentinel that must never appear in any HTTP response body. Installed into

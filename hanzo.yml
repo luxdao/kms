@@ -1,4 +1,4 @@
-# luxfi/kms — how it builds, gates and ships. The caller is
+# lux.network/kms — how it builds, gates and ships. The caller is
 # .github/workflows/cicd.yml, which imports hanzoai/ci.
 #
 # CGO_ENABLED=0 on the gates: the pure-Go SQLite half of hanzoai/sqlite needs
@@ -44,5 +44,5 @@ images:
   - name: kms
     context: .
     dockerfile: Dockerfile
-    repo: ghcr.io/luxfi/kms
+    repo: oci.hanzo.ai/luxdao/kms
     platforms: [linux/amd64, linux/arm64]

@@ -8,9 +8,9 @@ import (
 	"strings"
 	"time"
 
-	badger "github.com/luxfi/zapdb"
+	badger "lux.network/zapdb"
 
-	"github.com/luxfi/kms/pkg/secret"
+	"lux.network/kms/pkg/secret"
 )
 
 var ErrSecretNotFound = errors.New("store: secret not found")

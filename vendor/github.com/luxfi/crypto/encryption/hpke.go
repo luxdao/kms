@@ -9,7 +9,7 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/luxfi/crypto/secret"
+	"lux.network/crypto/secret"
 )
 
 // HPKEKeyPair holds an HPKE key pair for X25519-based encryption.

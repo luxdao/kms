@@ -9,7 +9,7 @@ SHELL := /bin/bash
 
 # Version of luxcpp to fetch
 LUXCPP_VERSION ?= v0.1.0
-LUXCPP_REPO := github.com/luxfi/luxcpp
+LUXCPP_REPO := lux.network/luxcpp
 
 # Platform detection
 UNAME_S := $(shell uname -s)

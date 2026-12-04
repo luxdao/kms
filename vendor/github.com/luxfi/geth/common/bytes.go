@@ -21,7 +21,7 @@ import (
 	"encoding/hex"
 	"errors"
 
-	"github.com/luxfi/geth/common/hexutil"
+	"lux.network/geth/common/hexutil"
 )
 
 // FromHex returns the bytes represented by the hexadecimal string s.

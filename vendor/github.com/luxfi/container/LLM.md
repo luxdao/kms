@@ -1,7 +1,7 @@
 # Hanzo Container
 
 ## Overview
-Go module: github.com/luxfi/container
+Go module: lux.network/container
 
 ## Tech Stack
 - **Language**: Go

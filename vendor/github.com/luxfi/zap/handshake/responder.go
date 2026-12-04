@@ -13,7 +13,7 @@ import (
 	"runtime"
 	"time"
 
-	"github.com/luxfi/crypto/mlkem"
+	"lux.network/crypto/mlkem"
 	"golang.org/x/crypto/sha3"
 )
 

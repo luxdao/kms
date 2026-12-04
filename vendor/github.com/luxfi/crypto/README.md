@@ -5,12 +5,12 @@
 Cryptographic primitives for the Lux Network -- post-quantum signatures, key encapsulation, BLS aggregation, threshold signing, ring signatures, and EVM-compatible secp256k1.
 
 ```
-go get github.com/luxfi/crypto
+go get lux.network/crypto
 ```
 
 ## Architecture
 
-`luxfi/crypto` is the cryptographic foundation for all Lux software. It provides both classical and post-quantum primitives, with automatic CGO acceleration where available (blst for BLS, circl for lattice schemes). The pure-Go fallback path requires no C compiler.
+`lux.network/crypto` is the cryptographic foundation for all Lux software. It provides both classical and post-quantum primitives, with automatic CGO acceleration where available (blst for BLS, circl for lattice schemes). The pure-Go fallback path requires no C compiler.
 
 ### Post-Quantum (NIST FIPS 203/204/205)
 
@@ -73,7 +73,7 @@ ML-DSA and ML-KEM wrap Cloudflare's circl with ergonomic key serialization. SLH-
 ## BLS Signatures
 
 ```go
-import "github.com/luxfi/crypto/bls"
+import "lux.network/crypto/bls"
 
 sk, _ := bls.NewSecretKey()
 pk := bls.PublicFromSecretKey(sk)
@@ -90,7 +90,7 @@ valid = bls.Verify(aggPK, aggSig, msg)
 ## Post-Quantum Signatures (ML-DSA)
 
 ```go
-import "github.com/luxfi/crypto/mldsa"
+import "lux.network/crypto/mldsa"
 
 sk, pk, _ := mldsa.GenerateKey(mldsa.MLDSA87)  // NIST Level 5
 sig, _ := sk.Sign(rand.Reader, data, nil)
@@ -100,7 +100,7 @@ valid := pk.VerifySignature(data, sig)
 ## Post-Quantum Key Encapsulation (ML-KEM)
 
 ```go
-import "github.com/luxfi/crypto/mlkem"
+import "lux.network/crypto/mlkem"
 
 sk, pk, _ := mlkem.GenerateKey(mlkem.MLKEM1024)  // NIST Level 5
 ciphertext, sharedSecret, _ := pk.Encapsulate()
@@ -111,7 +111,7 @@ recovered, _ := sk.Decapsulate(ciphertext)
 ## Hybrid HPKE
 
 ```go
-import "github.com/luxfi/crypto/hpke"
+import "lux.network/crypto/hpke"
 
 // ML-KEM-1024 + X25519 hybrid
 suite := hpke.NewHybridSuite()
@@ -135,11 +135,11 @@ Compiled test binaries are provided for quick verification:
 
 ## Papers
 
-- [Lux PQ Crypto Suite](https://github.com/luxfi/papers/blob/main/lux-pq-crypto-suite.pdf) -- parameter selection and security analysis for ML-DSA, ML-KEM, SLH-DSA
-- [Lux Hybrid PQ Architecture](https://github.com/luxfi/papers/blob/main/lux-hybrid-pq-architecture.pdf) -- hybrid classical/PQ transition strategy
-- [Lux Crypto Agility](https://github.com/luxfi/papers/blob/main/lux-crypto-agility.pdf) -- algorithm negotiation and migration framework
-- [Lux Pulsar PQ](https://github.com/luxfi/papers/blob/main/lux-corona-pq.pdf) -- post-quantum ring signatures
-- [Lux Universal Threshold Signatures](https://github.com/luxfi/papers/blob/main/lux-universal-threshold-signatures.pdf) -- multi-curve threshold framework
+- [Lux PQ Crypto Suite](https://github.com/luxdao/papers/blob/main/lux-pq-crypto-suite.pdf) -- parameter selection and security analysis for ML-DSA, ML-KEM, SLH-DSA
+- [Lux Hybrid PQ Architecture](https://github.com/luxdao/papers/blob/main/lux-hybrid-pq-architecture.pdf) -- hybrid classical/PQ transition strategy
+- [Lux Crypto Agility](https://github.com/luxdao/papers/blob/main/lux-crypto-agility.pdf) -- algorithm negotiation and migration framework
+- [Lux Pulsar PQ](https://github.com/luxdao/papers/blob/main/lux-corona-pq.pdf) -- post-quantum ring signatures
+- [Lux Universal Threshold Signatures](https://github.com/luxdao/papers/blob/main/lux-universal-threshold-signatures.pdf) -- multi-curve threshold framework
 
 ## References
 

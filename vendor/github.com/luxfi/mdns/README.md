@@ -3,7 +3,7 @@
 Zero-configuration peer discovery for local networks using mDNS/DNS-SD.
 
 ```go
-import "github.com/luxfi/mdns"
+import "lux.network/mdns"
 ```
 
 ## Quick Start

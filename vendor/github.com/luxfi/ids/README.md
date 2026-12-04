@@ -2,8 +2,8 @@
 
 # Lux IDs Package
 
-[![Go Reference](https://pkg.go.dev/badge/github.com/luxfi/ids.svg)](https://pkg.go.dev/github.com/luxfi/ids)
-[![Go Report Card](https://goreportcard.com/badge/github.com/luxfi/ids)](https://goreportcard.com/report/github.com/luxfi/ids)
+[![Go Reference](https://pkg.go.dev/badge/lux.network/ids.svg)](https://pkg.go.dev/lux.network/ids)
+[![Go Report Card](https://goreportcard.com/badge/lux.network/ids)](https://goreportcard.com/report/lux.network/ids)
 
 ## Overview
 
@@ -21,7 +21,7 @@ The `ids` package provides strongly-typed identifiers for the Lux Network. It in
 ## Installation
 
 ```bash
-go get github.com/luxfi/ids
+go get lux.network/ids
 ```
 
 ## ID Types
@@ -30,7 +30,7 @@ go get github.com/luxfi/ids
 General-purpose 32-byte identifier used for transactions, blocks, chains, and subnets.
 
 ```go
-import "github.com/luxfi/ids"
+import "lux.network/ids"
 
 // Create from bytes
 var idBytes [32]byte

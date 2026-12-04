@@ -16,7 +16,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/luxfi/mdns"
+	"lux.network/mdns"
 )
 
 // Node is a ZAP node that combines mDNS discovery with zero-copy RPC.
@@ -83,7 +83,7 @@ type NodeConfig struct {
 
 	// Transport selects the network transport: TransportTCP (default,
 	// preserves back-compat) or TransportQUIC. TransportQUIC requires
-	// `import _ "github.com/luxfi/zap/quic"` somewhere in the binary.
+	// `import _ "lux.network/zap/quic"` somewhere in the binary.
 	Transport Transport
 
 	// QUICConfig, if non-nil, is passed to the QUIC transport as a

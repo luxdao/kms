@@ -11,7 +11,7 @@ import (
 	"runtime"
 	"sync"
 
-	"github.com/luxfi/accel/internal/capi"
+	"lux.network/accel/internal/capi"
 )
 
 var (

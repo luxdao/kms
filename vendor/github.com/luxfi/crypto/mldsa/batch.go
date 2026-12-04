@@ -12,7 +12,7 @@ import (
 )
 
 // BatchThreshold is the minimum batch length at which BatchVerify will try
-// to dispatch through github.com/luxfi/accel.
+// to dispatch through lux.network/accel.
 var BatchThreshold = 64
 
 // concurrentBatchThreshold is the minimum batch length at which the CPU

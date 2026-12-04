@@ -2,13 +2,13 @@
 
 **Project**: crypto
 **Organization**: luxfi
-**Repo**: github.com/luxfi/crypto
+**Repo**: lux.network/crypto
 **Latest Tag**: v1.18.5
 
 ## Project Overview
 
 Lux cryptography library implementing post-quantum standards and consensus primitives.
-TLS certificate utilities live in the top-level `github.com/luxfi/tls` module.
+TLS certificate utilities live in the top-level `lux.network/tls` module.
 
 ## Post-E2E-PQ State (current)
 
@@ -43,12 +43,12 @@ strict-PQ profiles to these exact wrappers.
 | `pq/slhdsa` | FIPS 205 | Recovery path (SLH-DSA-SHA2-192f) |
 
 ### Cross-repo dependencies (consumers)
-- `luxfi/consensus` → mldsa{44,65,87}, slhdsa, mlkem768
-- `luxfi/node` → all of the above + bls
-- `luxfi/sdk` (feat/pq-wallet-account) → mldsa65 + slhdsa192
-- `luxfi/genesis` → mldsa65 keygen (swapped off cloudflare/circl)
-- `luxfi/bridge` → mldsa65 (LUX_STRICT_PQ_BRIDGE)
-- `luxfi/contracts` (PQAuth.sol) → on-chain calls to native precompiles
+- `lux.network/consensus` → mldsa{44,65,87}, slhdsa, mlkem768
+- `lux.network/node` → all of the above + bls
+- `lux.network/sdk` (feat/pq-wallet-account) → mldsa65 + slhdsa192
+- `lux.network/genesis` → mldsa65 keygen (swapped off cloudflare/circl)
+- `lux.network/bridge` → mldsa65 (LUX_STRICT_PQ_BRIDGE)
+- `lux.network/contracts` (PQAuth.sol) → on-chain calls to native precompiles
   that wrap these (no in-Solidity reimplementation)
 
 ### Where to look for X
@@ -256,8 +256,8 @@ valid := signer.VerifyThreshold(message, signature)
    are marked as TODO for production use.
 
 2. **External Packages**: Production implementations should integrate with:
-   - `github.com/luxfi/threshold` - Full threshold protocols
-   - `github.com/luxfi/corona` - Lattice-based primitives
+   - `lux.network/threshold` - Full threshold protocols
+   - `lux.network/corona` - Lattice-based primitives
 
 3. **Session Management**: Use `SigningSession` and `SessionManager` for
    coordinating multi-party signing with timeout and state tracking.
@@ -604,9 +604,9 @@ package threshold
 import (
     "context"
 
-    "github.com/luxfi/crypto/threshold"
-    "github.com/luxfi/mpc/pkg/mpc"
-    "github.com/luxfi/mpc/pkg/protocol"
+    "lux.network/crypto/threshold"
+    "lux.network/mpc/pkg/mpc"
+    "lux.network/mpc/pkg/protocol"
 )
 
 // CGGMP21Scheme adapts mpc CGGMP21 to threshold.Scheme
@@ -649,8 +649,8 @@ func (s *CGGMP21Scheme) Name() string {
 package quasar
 
 import (
-    "github.com/luxfi/crypto/threshold"
-    _ "github.com/luxfi/crypto/threshold/bls" // Register BLS scheme
+    "lux.network/crypto/threshold"
+    _ "lux.network/crypto/threshold/bls" // Register BLS scheme
 )
 
 type BLS struct {
@@ -721,15 +721,15 @@ chain fails fast rather than silently mixing ceremonies.
 The legacy "T-Chain" name is retained only for `teleportvm` (LP-6332),
 the cross-chain teleport message bus, which is unrelated to thresholdvm.
 
-**Current State**: Uses `github.com/luxfi/threshold/pkg/party` directly
+**Current State**: Uses `lux.network/threshold/pkg/party` directly
 
 **Migration** - Keep existing LSS but add threshold interface:
 ```go
 package tvm
 
 import (
-    "github.com/luxfi/crypto/threshold"
-    _ "github.com/luxfi/crypto/threshold/bls"  // BLS support
+    "lux.network/crypto/threshold"
+    _ "lux.network/crypto/threshold/bls"  // BLS support
 )
 
 type VM struct {
@@ -830,7 +830,7 @@ export class ThresholdClient {
 2. Implement CGGMP21Scheme wrapping mpc.Node
 3. Map mpc session types to threshold interfaces
 4. Register in init(): `threshold.RegisterScheme(&CGGMP21Scheme{})`
-5. Update go.mod: `require github.com/luxfi/crypto v1.x.x`
+5. Update go.mod: `require lux.network/crypto v1.x.x`
 
 #### Phase 3: Consensus Integration (consensus repo)
 1. Update `protocol/quasar/bls.go` to use threshold.Scheme
@@ -920,9 +920,9 @@ bridge/pkg/threshold <- TypeScript (calls node via RPC)
 ```go
 // At startup, import the schemes you need
 import (
-    "github.com/luxfi/crypto/threshold"
-    _ "github.com/luxfi/crypto/threshold/bls"      // BLS support
-    _ "github.com/luxfi/mpc/pkg/threshold"         // CGGMP21/FROST support
+    "lux.network/crypto/threshold"
+    _ "lux.network/crypto/threshold/bls"      // BLS support
+    _ "lux.network/mpc/pkg/threshold"         // CGGMP21/FROST support
 )
 
 // Select at runtime
@@ -974,7 +974,7 @@ consensus/protocol/quasar/
 **The Issue:**
 
 `crypto/threshold/corona/scheme.go` is an **adapter layer** that:
-1. Imports `github.com/luxfi/corona/sign` and `github.com/luxfi/corona/primitives`
+1. Imports `lux.network/corona/sign` and `lux.network/corona/primitives`
 2. Creates wrapper types (KeyShare, PublicKey, Signer, etc.) that wrap real Pulsar types
 3. Translates between `threshold.*` interfaces and `corona.sign.*` types
 4. Duplicates type definitions with conversion logic
@@ -1039,9 +1039,9 @@ The Pulsar package now implements threshold signatures natively (2-round protoco
 package threshold
 
 import (
-    "github.com/luxfi/lattice/v6/ring"
-    "github.com/luxfi/corona/sign"
-    "github.com/luxfi/corona/primitives"
+    "lux.network/lattice/v6/ring"
+    "lux.network/corona/sign"
+    "lux.network/corona/primitives"
 )
 
 // GroupKey holds the public parameters for the threshold group.
@@ -1082,9 +1082,9 @@ func Verify(groupKey *GroupKey, message string, sig *Signature) bool
 **Updated imports:**
 ```go
 import (
-    "github.com/luxfi/crypto/threshold"
-    _ "github.com/luxfi/crypto/threshold/bls"
-    coronaThreshold "github.com/luxfi/corona/threshold"  // Direct import
+    "lux.network/crypto/threshold"
+    _ "lux.network/crypto/threshold/bls"
+    coronaThreshold "lux.network/corona/threshold"  // Direct import
 )
 ```
 
@@ -1099,7 +1099,7 @@ import (
 ```
 ┌──────────────────────────────────────────────────────────────────────┐
 │                         INTERFACE LAYER                               │
-│                    github.com/luxfi/crypto/threshold                  │
+│                    lux.network/crypto/threshold                  │
 │  ┌──────────────────────────────────────────────────────────────┐    │
 │  │ interfaces.go: Scheme, DKG, Signer, Aggregator, Verifier     │    │
 │  │ registry.go: RegisterScheme(), GetScheme(), ListSchemes()    │    │
@@ -1122,7 +1122,7 @@ import (
          │                          │                          │
          ▼                          ▼                          ▼
 ┌─────────────────────┐  ┌─────────────────────┐  ┌──────────────────────┐
-│ github.com/luxfi/   │  │ github.com/luxfi/   │  │ github.com/luxfi/    │
+│ lux.network/   │  │ lux.network/   │  │ lux.network/    │
 │     corona        │  │       mpc           │  │     consensus        │
 │                     │  │                     │  │                      │
 │ ┌─────────────────┐ │  │ ┌─────────────────┐ │  │ ┌──────────────────┐ │
@@ -1167,7 +1167,7 @@ This file moves the implementation from `crypto/threshold/corona/scheme.go` but 
 1. Types defined in corona, not wrapping corona types
 2. Direct use of `sign.Party` methods, no translation
 3. Same init() registration pattern
-4. Imports `github.com/luxfi/crypto/threshold` for interfaces only
+4. Imports `lux.network/crypto/threshold` for interfaces only
 
 **File:** `/Users/z/work/lux/corona/threshold/scheme_test.go`
 
@@ -1179,12 +1179,12 @@ Move and adapt tests.
 
 Change:
 ```go
-_ "github.com/luxfi/crypto/threshold/corona" // Register Pulsar threshold scheme
+_ "lux.network/crypto/threshold/corona" // Register Pulsar threshold scheme
 ```
 
 To:
 ```go
-_ "github.com/luxfi/corona/threshold" // Register Pulsar threshold scheme
+_ "lux.network/corona/threshold" // Register Pulsar threshold scheme
 ```
 
 #### 4. MODIFY (corona repo go.mod)
@@ -1193,7 +1193,7 @@ _ "github.com/luxfi/corona/threshold" // Register Pulsar threshold scheme
 
 Add:
 ```go
-require github.com/luxfi/crypto v1.x.x
+require lux.network/crypto v1.x.x
 ```
 
 ### BENEFITS OF THIS REFACTORING
@@ -1524,11 +1524,11 @@ All epoch tests pass (part of 174 total Quasar tests):
 ## Session: geth v1.16.1 Module Path Fix (2025-12-20)
 
 ### Problem
-The Go module proxy cached `github.com/luxfi/geth@v1.16.1` which had incorrect module path declaration (`github.com/ethereum/go-ethereum` instead of `github.com/luxfi/geth`). This caused build failures across the ecosystem.
+The Go module proxy cached `lux.network/geth@v1.16.1` which had incorrect module path declaration (`github.com/ethereum/go-ethereum` instead of `lux.network/geth`). This caused build failures across the ecosystem.
 
 ### Solution
 1. Deleted 718 broken geth tags with wrong module paths from GitHub
-2. Added `exclude github.com/luxfi/geth v1.16.1` to go.mod files
+2. Added `exclude lux.network/geth v1.16.1` to go.mod files
 3. Published patch releases with the fix
 
 ### Published Versions
@@ -1544,7 +1544,7 @@ The Go module proxy cached `github.com/luxfi/geth@v1.16.1` which had incorrect m
 | sdk | v1.16.28 | Added exclude, bumped deps (needs more work) |
 
 ### Pending Work
-- **SDK**: Needs import migration from `github.com/luxfi/utils/constants` to `github.com/luxfi/constants`
+- **SDK**: Needs import migration from `lux.network/utils/constants` to `lux.network/constants`
 - **SDK**: API rename: Subnet→Chain (e.g., `tx.Net` → `tx.Chain`, `txs.ChainValidator.Net` → `txs.ChainValidator.Chain`)
 - **CLI**: Uses local replaces, needs SDK fixes first
 
@@ -1569,13 +1569,13 @@ The `gpu/` package provides GPU-accelerated ZK cryptographic operations with aut
 │              crypto/gpu/zk.go                           │
 │  - Threshold-gated routing (CPU vs GPU)                 │
 │  - CPU fallback via gnark-crypto                        │
-│  - Uses github.com/luxfi/gpu for GPU ops                │
+│  - Uses lux.network/gpu for GPU ops                │
 └──────────────────────────┬──────────────────────────────┘
                            │
                            ▼
          ┌─────────────────────────────────────┐
-         │        github.com/luxfi/gpu         │
-         │   Go bindings to luxfi/accel        │
+         │        lux.network/gpu         │
+         │   Go bindings to lux.network/accel        │
          │                                     │
          │  zk.go (non-CGO stub)               │
          │  zk_cgo.go (CGO bindings)           │
@@ -1583,7 +1583,7 @@ The `gpu/` package provides GPU-accelerated ZK cryptographic operations with aut
                             │
                             ▼
          ┌─────────────────────────────────────┐
-         │          luxfi/accel                │
+         │          lux.network/accel                │
          │   Unified Metal/CUDA/CPU backend    │
          │                                     │
          │  zk/zk.cpp     - C++ impl           │
@@ -1592,7 +1592,7 @@ The `gpu/` package provides GPU-accelerated ZK cryptographic operations with aut
 ```
 
 **Key Change (2026-01-03)**: Removed separate platform files (`zk_metal.go`, `zk_cuda.go`)
-in favor of the unified `github.com/luxfi/gpu` package which handles all backends via luxfi/accel.
+in favor of the unified `lux.network/gpu` package which handles all backends via lux.network/accel.
 
 ### Threshold Constants (Tuned for Apple Silicon)
 
@@ -1622,7 +1622,7 @@ type ZKContext struct {
 }
 ```
 
-**Note**: `Fr256` is now a type alias to `github.com/luxfi/gpu.Fr256`, ensuring consistent
+**Note**: `Fr256` is now a type alias to `lux.network/gpu.Fr256`, ensuring consistent
 type representation across the GPU stack.
 
 ### Operations
@@ -1639,7 +1639,7 @@ type representation across the GPU stack.
 ### Usage
 
 ```go
-import "github.com/luxfi/crypto/gpu"
+import "lux.network/crypto/gpu"
 
 // Get the global ZK context
 ctx := gpu.GetZKContext()
@@ -1669,7 +1669,7 @@ CGO is the only gate. There is no `gpu` build tag.
 | Build | GPU Support |
 |-------|-------------|
 | `CGO_ENABLED=0` | Pure Go fallback (gnark-crypto). |
-| `CGO_ENABLED=1` | Runtime probe via `luxfi/accel`: Metal on darwin, CUDA on linux/NVIDIA, CPU oracle otherwise. |
+| `CGO_ENABLED=1` | Runtime probe via `lux.network/accel`: Metal on darwin, CUDA on linux/NVIDIA, CPU oracle otherwise. |
 
 ```bash
 # CPU-only build
@@ -1688,19 +1688,19 @@ go build ./...
 
 ### Dependencies
 
-- `github.com/luxfi/gpu` - Unified GPU bindings (wraps luxfi/accel)
+- `lux.network/gpu` - Unified GPU bindings (wraps lux.network/accel)
 - `github.com/consensys/gnark-crypto` - CPU Poseidon2 via BN254/Fr
 
-### GPU Stack (luxfi/accel)
+### GPU Stack (lux.network/accel)
 
 | File | Purpose |
 |------|---------|
 | `lux/gpu/zk.go` | Non-CGO stub (returns ErrZKNotAvailable) |
-| `lux/gpu/zk_cgo.go` | CGO bindings to luxfi/accel |
-| `luxfi/accel/zk/zk.h` | C++ ZK operations header |
-| `luxfi/accel/zk/zk.cpp` | C++ ZK implementation |
-| `luxfi/accel/zk/zk_c_api.h` | C API for Go bindings |
-| `luxfi/accel/zk/zk_c_api.cpp` | C API implementation |
+| `lux/gpu/zk_cgo.go` | CGO bindings to lux.network/accel |
+| `lux.network/accel/zk/zk.h` | C++ ZK operations header |
+| `lux.network/accel/zk/zk.cpp` | C++ ZK implementation |
+| `lux.network/accel/zk/zk_c_api.h` | C API for Go bindings |
+| `lux.network/accel/zk/zk_c_api.cpp` | C API implementation |
 
 ### Test Coverage
 
@@ -1716,21 +1716,21 @@ CGO_ENABLED=1 go test ./gpu/...
 
 ### Published Versions
 
-- `github.com/luxfi/crypto` - Go package with GPU ZK operations
-- `github.com/luxfi/gpu` - Go bindings to unified GPU (Metal/CUDA/CPU)
-- `luxfi/accel` - C++ GPU acceleration library (Metal/CUDA/CPU)
+- `lux.network/crypto` - Go package with GPU ZK operations
+- `lux.network/gpu` - Go bindings to unified GPU (Metal/CUDA/CPU)
+- `lux.network/accel` - C++ GPU acceleration library (Metal/CUDA/CPU)
 
 ---
 
 ## Backend Selector
 
-One-and-one-way runtime substrate selection in `github.com/luxfi/crypto/backend`:
+One-and-one-way runtime substrate selection in `lux.network/crypto/backend`:
 
 | Surface | Purpose |
 |---------|---------|
 | `Default() / SetDefault(b)` | Active selection (Auto/Vanilla/CGo/GPU). Env `CRYPTO_BACKEND` overrides at init. |
 | `CGoAvailable()` | Compile-time constant: true iff built with `CGO_ENABLED=1`. |
-| `GPUAvailable()` | Lazy probe via `internal/gpuhost` → `luxfi/accel.Init()`. |
+| `GPUAvailable()` | Lazy probe via `internal/gpuhost` → `lux.network/accel.Init()`. |
 | `Available(b)` | Per-backend availability. |
 | `Resolved()` | `Resolve(GPUAvailable(), CGoAvailable())` — one-call shortcut. |
 | `IsGPU() / IsCGo() / IsVanilla()` | Dispatcher gates. |

@@ -1,7 +1,7 @@
 # Hanzo Zap
 
 ## Overview
-Go module: github.com/luxfi/zap
+Go module: lux.network/zap
 
 ## Tech Stack
 - **Language**: Go
@@ -45,12 +45,12 @@ backward compatible.
 
 ### QUIC transport (TLS 1.3 + X25519MLKEM768 by default)
 
-`github.com/luxfi/zap/quic` provides a QUIC transport with TLS 1.3 and
+`lux.network/zap/quic` provides a QUIC transport with TLS 1.3 and
 the IANA-registered hybrid post-quantum key exchange `X25519MLKEM768`
 (NamedGroup `0x11ec`) preferred by default. Opt in with:
 
 ```go
-import _ "github.com/luxfi/zap/quic" // registers the QUIC factory
+import _ "lux.network/zap/quic" // registers the QUIC factory
 
 n := zap.NewNode(zap.NodeConfig{
     NodeID:    "node-a",
@@ -74,7 +74,7 @@ threat-model discussion.
 
 ### GPU-aware `transport/` subpackage (LP-203 zero-copy)
 
-`github.com/luxfi/zap/transport` registers four implementations behind
+`lux.network/zap/transport` registers four implementations behind
 the same `Transport` interface:
 
 | Name        | Build tags                          | Wire           | GPU-resident bytes |
@@ -197,7 +197,7 @@ Three "transport"-ish names, kept orthogonal — do not conflate:
 - `zap.Transport` (int enum `TransportTCP`/`TransportQUIC`) — which wire ONE Node
   speaks. `NodeInterface` adapts such a Node into the router.
 - `zap.Router` — this P1 locality-adaptive router over many `Interface`s.
-- `github.com/luxfi/zap/transport` — the GPU-aware buffer subpackage (LP-203).
+- `lux.network/zap/transport` — the GPU-aware buffer subpackage (LP-203).
 
 This is Reticulum's model made post-quantum + zero-copy: `Destination` is a
 capability aspect today; the announce-routed PQ-identity destination hash

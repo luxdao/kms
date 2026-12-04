@@ -16,9 +16,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/luxfi/ids"
-	"github.com/luxfi/keys"
-	"github.com/luxfi/kms/pkg/envelope"
+	"lux.network/ids"
+	"lux.network/keys"
+	"lux.network/kms/pkg/envelope"
 )
 
 // nodeID builds a deterministic 20-byte NodeID for ledger tests. Avoids

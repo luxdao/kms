@@ -18,7 +18,7 @@ spec:
     spec:
       containers:
         - name: kms
-          image: ghcr.io/luxfi/kms:latest
+          image: oci.hanzo.ai/luxdao/kms:latest
           ports:
             - name: http
               containerPort: 8080

@@ -44,7 +44,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/luxfi/kms"
+	"lux.network/kms"
 )
 
 const (

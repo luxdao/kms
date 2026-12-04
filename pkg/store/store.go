@@ -9,8 +9,8 @@ import (
 	"fmt"
 	"sync"
 
-	"github.com/luxfi/kms/pkg/keys"
-	badger "github.com/luxfi/zapdb"
+	"lux.network/kms/pkg/keys"
+	badger "lux.network/zapdb"
 )
 
 var (

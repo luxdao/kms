@@ -31,10 +31,10 @@ import (
 	"log/slog"
 	"time"
 
-	"github.com/luxfi/kms/pkg/envelope"
-	"github.com/luxfi/kms/pkg/secret"
-	kmszap "github.com/luxfi/kms/pkg/zap"
-	"github.com/luxfi/zap"
+	"lux.network/kms/pkg/envelope"
+	"lux.network/kms/pkg/secret"
+	kmszap "lux.network/kms/pkg/zap"
+	"lux.network/zap"
 )
 
 // Opcodes mirror the server; kept verbatim to avoid drift.

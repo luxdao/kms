@@ -69,7 +69,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
-	"github.com/luxfi/age"
+	"lux.network/age"
 	"log"
 	"log/slog"
 	"net/http"
@@ -81,18 +81,18 @@ import (
 	"syscall"
 	"time"
 
-	badger "github.com/luxfi/zapdb"
+	badger "lux.network/zapdb"
 
-	"github.com/luxfi/kms/pkg/atrest"
-	"github.com/luxfi/kms/pkg/keys"
-	"github.com/luxfi/kms/pkg/mpc"
-	"github.com/luxfi/kms/pkg/sdksign"
-	"github.com/luxfi/kms/pkg/secret"
-	"github.com/luxfi/kms/pkg/store"
-	"github.com/luxfi/kms/pkg/store/mpcrek"
-	"github.com/luxfi/kms/pkg/zapserver"
-	luxlog "github.com/luxfi/log"
-	"github.com/luxfi/zap"
+	"lux.network/kms/pkg/atrest"
+	"lux.network/kms/pkg/keys"
+	"lux.network/kms/pkg/mpc"
+	"lux.network/kms/pkg/sdksign"
+	"lux.network/kms/pkg/secret"
+	"lux.network/kms/pkg/store"
+	"lux.network/kms/pkg/store/mpcrek"
+	"lux.network/kms/pkg/zapserver"
+	luxlog "lux.network/log"
+	"lux.network/zap"
 )
 
 // One binary, one image. The KMS admin UI ships inside this binary.
@@ -292,11 +292,11 @@ func main() {
 		log.Printf("kms: MPC_VAULT_ID not set — running in secrets-only mode (no threshold signing)")
 	}
 
-	// ZAP secrets server — exposes the SecretStore over luxfi/zap on its own
+	// ZAP secrets server — exposes the SecretStore over lux.network/zap on its own
 	// port so in-cluster callers can fetch with zero REST round-trip.
 	//
 	// The master key (Root Encryption Key) protecting every per-secret DEK is
-	// resolved by loadREK below. The only source is a luxfi/mpc threshold ring
+	// resolved by loadREK below. The only source is a lux.network/mpc threshold ring
 	// (MPC_REK_ENDPOINT), and a fetch that fails stops the boot: the point of
 	// rooting in the ring is that the root is not derivable from anything on the
 	// pod, and reaching for something on the pod when the ring is quiet would

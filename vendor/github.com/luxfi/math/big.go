@@ -2,13 +2,13 @@
 // See the file LICENSE for licensing terms.
 
 // Package math re-exports big.Int utilities for backwards compatibility.
-// New code should import github.com/luxfi/math/big directly.
+// New code should import lux.network/math/big directly.
 package math
 
 import (
 	"math/big"
 
-	luxbig "github.com/luxfi/math/big"
+	luxbig "lux.network/math/big"
 )
 
 // Type aliases for backwards compatibility.

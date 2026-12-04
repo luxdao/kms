@@ -8,7 +8,7 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/luxfi/keys"
+	"lux.network/keys"
 )
 
 // validMnemonic is the canonical BIP-39 all-zero-entropy English test vector.

@@ -21,14 +21,14 @@ import (
 	"testing"
 	"time"
 
-	"github.com/luxfi/keys"
-	"github.com/luxfi/kms/pkg/envelope"
-	"github.com/luxfi/kms/pkg/store"
-	kmszap "github.com/luxfi/kms/pkg/zap"
-	"github.com/luxfi/kms/pkg/zapclient"
-	"github.com/luxfi/log"
-	"github.com/luxfi/zap"
-	badger "github.com/luxfi/zapdb"
+	"lux.network/keys"
+	"lux.network/kms/pkg/envelope"
+	"lux.network/kms/pkg/store"
+	kmszap "lux.network/kms/pkg/zap"
+	"lux.network/kms/pkg/zapclient"
+	"lux.network/log"
+	"lux.network/zap"
+	badger "lux.network/zapdb"
 )
 
 // allowAuthorizer is the test-only ConsensusAuthorizer that lets every
@@ -127,7 +127,7 @@ func bootServer(t *testing.T) (addr string, peerNodeID string) {
 	})
 	srv.Register(n)
 
-	// luxfi/zap.Node listens on 0.0.0.0:port.
+	// lux.network/zap.Node listens on 0.0.0.0:port.
 	return "127.0.0.1:" + strconv.Itoa(port), nodeID
 }
 

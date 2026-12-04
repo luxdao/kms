@@ -24,8 +24,8 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/luxfi/kms/pkg/keys"
-	"github.com/luxfi/kms/pkg/zapserver"
+	"lux.network/kms/pkg/keys"
+	"lux.network/kms/pkg/zapserver"
 )
 
 // ErrVerifyBLSDelegated is returned by Verify for the bls (secp256k1)

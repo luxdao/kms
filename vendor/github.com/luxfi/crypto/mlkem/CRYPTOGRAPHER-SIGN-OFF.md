@@ -1,7 +1,7 @@
-# Cryptographer sign-off -- luxfi/crypto/mlkem Tier A artifact pack
+# Cryptographer sign-off -- lux.network/crypto/mlkem Tier A artifact pack
 
 > Independent review of the Lux ML-KEM-768 Tier A formal-artifact
-> pack on the `main` of `github.com/luxfi/crypto`.
+> pack on the `main` of `lux.network/crypto`.
 > Reviewer: cryptographer agent (Hanzo Dev, internal review).
 
 ## Summary

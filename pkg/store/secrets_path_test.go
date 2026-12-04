@@ -3,7 +3,7 @@ package store
 import (
 	"testing"
 
-	"github.com/luxfi/kms/pkg/secret"
+	"lux.network/kms/pkg/secret"
 )
 
 // One canonical spelling per path. The POST body carries a free-form path while

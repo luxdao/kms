@@ -8,7 +8,7 @@ package log
 import (
 	"encoding/base64"
 
-	"github.com/luxfi/log/internal/json"
+	"lux.network/log/internal/json"
 )
 
 var (

@@ -43,7 +43,7 @@ import (
 	"io"
 	"net/http"
 
-	"github.com/luxfi/kms/pkg/envelope"
+	"lux.network/kms/pkg/envelope"
 )
 
 // bindLabel is the RFC 5705 exporter label this surface derives its

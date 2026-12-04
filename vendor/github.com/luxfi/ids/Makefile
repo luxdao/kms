@@ -1,4 +1,4 @@
-# Makefile for luxfi/ids module
+# Makefile for lux.network/ids module
 
 .PHONY: all build test clean fmt lint install-tools test-coverage
 

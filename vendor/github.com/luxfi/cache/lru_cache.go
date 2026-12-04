@@ -6,7 +6,7 @@ package cache
 import (
 	"sync"
 
-	"github.com/luxfi/math/linked"
+	"lux.network/math/linked"
 )
 
 var _ Cacher[struct{}, struct{}] = (*LRU[struct{}, struct{}])(nil)

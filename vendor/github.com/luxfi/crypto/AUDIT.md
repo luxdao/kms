@@ -1,9 +1,9 @@
-# luxfi/crypto AUDIT
+# lux.network/crypto AUDIT
 
 Date: 2026-04-26
 Scope: existing algorithm packages and what each backend (vanilla, cgo, gpu) currently has.
 
-`luxfi/crypto` is the canonical Go entry point. Every consumer
+`lux.network/crypto` is the canonical Go entry point. Every consumer
 (`lux/node`, `zoo/node`, `hanzo/node-go`, `hanzod`, `parsd`, `zood`,
 `lux/precompile`, `lux/cli`, …) imports from here. Behind every public
 function there are up to three implementations dispatched by build tags
@@ -107,16 +107,16 @@ algorithm did not already exist:
     requires it today and adding a dependency just for a thin wrapper
     fails the philosophy. Will be added with first real consumer.
   * `frost/` — FROST is already exposed via
-    `github.com/luxfi/crypto/threshold` (SchemeFROST) with the adapter
-    living in `github.com/luxfi/mpc/pkg/threshold`. A separate `frost/`
+    `lux.network/crypto/threshold` (SchemeFROST) with the adapter
+    living in `lux.network/mpc/pkg/threshold`. A separate `frost/`
     dir would duplicate that surface.
-  * `corona/` — implemented natively in `github.com/luxfi/corona/threshold`
+  * `corona/` — implemented natively in `lux.network/corona/threshold`
     which registers itself with `crypto/threshold`. Same reason as frost.
 
 ## Backend selection
 
 ```go
-import "github.com/luxfi/crypto/backend"
+import "lux.network/crypto/backend"
 
 backend.Default()       // returns Vanilla|CGo|GPU based on build tags + env
 backend.SetDefault(b)   // override programmatically

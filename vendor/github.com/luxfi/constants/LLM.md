@@ -7,8 +7,8 @@ Go package for Lux blockchain - constants
 ## Package Information
 
 - **Type**: go
-- **Module**: github.com/luxfi/constants
-- **Repository**: github.com/luxfi/constants
+- **Module**: lux.network/constants
+- **Repository**: lux.network/constants
 
 ## Directory Structure
 
@@ -50,7 +50,7 @@ go test -v ./...
 ## Integration with Lux Ecosystem
 
 This package is part of the Lux blockchain ecosystem. See the main documentation at:
-- GitHub: https://github.com/luxfi
+- GitHub: https://github.com/luxdao
 - Docs: https://docs.lux.network
 
 ---

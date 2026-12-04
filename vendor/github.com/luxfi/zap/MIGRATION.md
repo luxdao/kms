@@ -1,7 +1,7 @@
 # ZAP-native storage migration
 
-The canonical KV + transport for Lux is `luxfi/zap` (this repo) backed by
-`luxfi/zapdb` for the on-disk KV. New deployments use ZAP for hot KV
+The canonical KV + transport for Lux is `lux.network/zap` (this repo) backed by
+`lux.network/zapdb` for the on-disk KV. New deployments use ZAP for hot KV
 **and** cold ancient stores. PebbleDB / leveldb remain only as legacy
 in-place upgrade paths.
 
@@ -9,7 +9,7 @@ in-place upgrade paths.
 
 `github.com/zap-proto/go` is the canonical pure-stdlib runtime for the ZAP
 wire format (`Parse`/`Message`/`Object`/`List` + `Builder`/`ObjectBuilder`/
-`ListBuilder` + `Schema`). This repo (`luxfi/zap`) historically duplicated
+`ListBuilder` + `Schema`). This repo (`lux.network/zap`) historically duplicated
 that core in its own `zap.go`/`builder.go`/`schema.go` while adding the
 network layer (Node mesh, QUIC/TCP, mDNS, PQ-TLS handshake, EVM types, the
 `forward` HTTP-over-ZAP contract). The duplication is being collapsed so
@@ -53,7 +53,7 @@ per backend.
 | P-Chain DB                            | leveldb            | ZAP KV                   | One-shot migrator (planned, #186)        |
 | X-Chain DB                            | leveldb            | ZAP KV                   | Same as P-Chain                          |
 | EVM chainData (per chain)             | PebbleDB           | ZAP KV                   | `migrate-pebble-to-zap` (planned, #187)  |
-| EVM ancient store                     | upstream freezer   | **ZAP ancient (`rawdb.ZapAncientStore`)** | `luxfi/geth/cmd/migrate-ancient` (shipped)|
+| EVM ancient store                     | upstream freezer   | **ZAP ancient (`rawdb.ZapAncientStore`)** | `lux.network/geth/cmd/migrate-ancient` (shipped)|
 | Plugin DBs (aivm, etc.)               | mixed              | ZAP KV                   | Per-plugin opt-in                        |
 | ZAP wire protocol (peer + RPC)        | ZAP                | ZAP                      | No change                                |
 
@@ -107,7 +107,7 @@ migration required.
 ## Hot KV (P/X/chainData/plugin DBs)
 
 Planned as separate one-shot migrators per backend (issues #186, #187).
-ZAP KV under the hood is `luxfi/zapdb` (the BadgerDB fork) — the same
+ZAP KV under the hood is `lux.network/zapdb` (the BadgerDB fork) — the same
 backend the EVM ancient store uses, so a unified migration story is
 reachable.
 
@@ -117,7 +117,7 @@ reachable.
   snappy compression on bodies + receipts).
 - One backend everywhere → one toolchain, one set of operational
   primitives (snapshots, backups, profiling).
-- Transport layer (`luxfi/zap`) already uses the same codecs — the wire
+- Transport layer (`lux.network/zap`) already uses the same codecs — the wire
   format and the storage format can share `node_codec.go`.
 
 ## Constraints

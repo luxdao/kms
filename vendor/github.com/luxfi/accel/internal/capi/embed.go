@@ -3,7 +3,7 @@
 // Package capi — embed the public C header so `go mod vendor` carries it
 // into downstream consumers' vendor trees. Without an embed reference, the
 // vendor tool strips non-Go files from internal/capi/include/, breaking
-// fresh-clone builds of vendored consumers (luxfi/kms, luxfi/node).
+// fresh-clone builds of vendored consumers (lux.network/kms, lux.network/node).
 //
 // The embedded file is the same physical header that capi.go's CFLAGS
 // `-I${SRCDIR}/include` exposes to cgo; we just need the embed directive

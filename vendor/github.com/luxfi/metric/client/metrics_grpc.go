@@ -1050,7 +1050,7 @@ const file_io_metric_client_metrics_proto_rawDesc = "" +
 	"\aUNTYPED\x10\x03\x12\r\n" +
 	"\tHISTOGRAM\x10\x04\x12\x13\n" +
 	"\x0fGAUGE_HISTOGRAM\x10\x05BC\n" +
-	"\x10io.metric.clientZ/github.com/luxfi/metric/client;io_metric_client"
+	"\x10io.metric.clientZ/lux.network/metric/client;io_metric_client"
 
 var (
 	file_io_metric_client_metrics_proto_rawDescOnce sync.Once

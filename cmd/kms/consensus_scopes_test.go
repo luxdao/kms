@@ -20,8 +20,8 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/luxfi/ids"
-	"github.com/luxfi/kms/pkg/zapserver"
+	"lux.network/ids"
+	"lux.network/kms/pkg/zapserver"
 )
 
 // writeSnapshot drops a snapshot file and points KMS_CONSENSUS_FILE at it.

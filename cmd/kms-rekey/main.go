@@ -27,7 +27,7 @@ import (
 	"log"
 	"os"
 
-	"github.com/luxfi/kms/pkg/atrest"
+	"lux.network/kms/pkg/atrest"
 )
 
 func main() {

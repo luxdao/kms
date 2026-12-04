@@ -7,26 +7,26 @@
 // and any descending L1's bootstrap. No file mount, no projected
 // volume, no per-consumer copy of the env-vs-KMS precedence chain.
 //
-// Why this lives in luxfi/kms and not luxfi/keys:
+// Why this lives in lux.network/kms and not lux.network/keys:
 //
-// The mnemonic loader composes luxfi/keys (BIP-39 semantics +
+// The mnemonic loader composes lux.network/keys (BIP-39 semantics +
 // ServiceIdentity) with the KMS wire transport (envelope + zapclient).
-// Putting it in luxfi/keys would force keys to import kms — but kms
+// Putting it in lux.network/keys would force keys to import kms — but kms
 // already imports keys (zapserver authenticates ServiceIdentity
 // envelopes), so that edge would close an import cycle. Hosting the
 // loader in kms keeps the dependency acyclic:
 //
-//	kms/pkg/mnemonic → luxfi/keys        (ServiceIdentity, BIP-39)
+//	kms/pkg/mnemonic → lux.network/keys        (ServiceIdentity, BIP-39)
 //	kms/pkg/mnemonic → kms/pkg/envelope  (IdentityHeader, Signer)
 //	kms/pkg/mnemonic → kms/pkg/zapclient (DialWithConfig, GetAt)
-//	luxfi/keys       ⇏ kms               (never — no back edge)
+//	lux.network/keys       ⇏ kms               (never — no back edge)
 //
 // Separation of concerns:
 //
-//   - zap (the protocol)         → github.com/luxfi/zap
+//   - zap (the protocol)         → lux.network/zap
 //   - kms/pkg/zapclient          → opaque GetAt over native ZAP
 //   - kms/pkg/envelope           → signed-envelope identity surface
-//   - luxfi/keys.ServiceIdentity → mnemonic-derived signer (ML-DSA-65)
+//   - lux.network/keys.ServiceIdentity → mnemonic-derived signer (ML-DSA-65)
 //   - this package               → BIP-39 validation + the env-vs-KMS
 //     precedence chain
 //
@@ -43,10 +43,10 @@ import (
 	"os"
 	"strings"
 
-	bip39 "github.com/luxfi/go-bip39"
-	"github.com/luxfi/keys"
-	"github.com/luxfi/kms/pkg/envelope"
-	"github.com/luxfi/kms/pkg/zapclient"
+	bip39 "lux.network/go-bip39"
+	"lux.network/keys"
+	"lux.network/kms/pkg/envelope"
+	"lux.network/kms/pkg/zapclient"
 )
 
 // Reader is the minimum surface LoadFromKMS needs from a KMS client.

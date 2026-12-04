@@ -1,18 +1,18 @@
-module github.com/luxfi/kms
+module lux.network/kms
 
 go 1.27.1
 
 require (
 	github.com/cloudflare/circl v1.6.3
 	github.com/go-jose/go-jose/v4 v4.1.4
-	github.com/luxfi/age v1.6.0
-	github.com/luxfi/crypto v1.20.5
-	github.com/luxfi/go-bip39 v1.2.0
-	github.com/luxfi/ids v1.3.2
-	github.com/luxfi/keys v1.4.1
-	github.com/luxfi/log v1.4.3
-	github.com/luxfi/zap v1.2.6
-	github.com/luxfi/zapdb v1.10.0
+	lux.network/age v1.6.1
+	lux.network/crypto v1.20.14
+	lux.network/go-bip39 v1.2.2
+	lux.network/ids v1.3.5
+	lux.network/keys v1.4.5
+	lux.network/log v1.6.4
+	lux.network/zap v1.2.12
+	lux.network/zapdb v1.10.8
 	golang.org/x/crypto v0.52.0
 )
 
@@ -35,23 +35,23 @@ require (
 	github.com/klauspost/compress v1.18.6 // indirect
 	github.com/klauspost/cpuid/v2 v2.3.0 // indirect
 	github.com/klauspost/crc32 v1.3.0 // indirect
-	github.com/luxfi/accel v1.2.4 // indirect
-	github.com/luxfi/address v1.1.1 // indirect
-	github.com/luxfi/cache v1.3.1 // indirect
-	github.com/luxfi/constants v1.6.2 // indirect
-	github.com/luxfi/container v0.2.1 // indirect
-	github.com/luxfi/formatting v1.1.1 // indirect
-	github.com/luxfi/geth v1.20.1 // indirect
-	github.com/luxfi/go-bip32 v1.1.0 // indirect
-	github.com/luxfi/math v1.5.1 // indirect
-	github.com/luxfi/math/big v0.1.0 // indirect
-	github.com/luxfi/mdns v0.1.1 // indirect
-	github.com/luxfi/metric v1.8.1 // indirect
-	github.com/luxfi/mock v0.1.1 // indirect
-	github.com/luxfi/protocol v0.0.2 // indirect
-	github.com/luxfi/sampler v1.1.0 // indirect
-	github.com/luxfi/tls v1.1.1 // indirect
-	github.com/luxfi/vm v1.3.2 // indirect
+	lux.network/accel v1.3.4 // indirect
+	lux.network/address v1.1.3 // indirect
+	lux.network/cache v1.3.6 // indirect
+	lux.network/constants v1.6.6 // indirect
+	lux.network/container v0.2.6 // indirect
+	lux.network/formatting v1.1.1 // indirect
+	lux.network/geth v1.20.4 // indirect
+	lux.network/go-bip32 v1.1.3 // indirect
+	lux.network/math v1.5.4 // indirect
+	lux.network/math/big v0.1.1 // indirect
+	lux.network/mdns v0.2.2 // indirect
+	lux.network/metric v1.11.4 // indirect
+	lux.network/mock v0.2.1 // indirect
+	lux.network/protocol v0.0.2 // indirect
+	lux.network/sampler v1.2.1 // indirect
+	lux.network/tls v1.1.3 // indirect
+	lux.network/vm v1.3.22 // indirect
 	github.com/mattn/go-colorable v0.1.15 // indirect
 	github.com/mattn/go-isatty v0.0.22 // indirect
 	github.com/miekg/dns v1.1.72 // indirect
@@ -81,4 +81,4 @@ require (
 	gopkg.in/natefinch/lumberjack.v2 v2.2.1 // indirect
 )
 
-exclude github.com/luxfi/genesis v1.5.21
+exclude lux.network/genesis v1.5.21

@@ -21,7 +21,7 @@ package crypto
 import (
 	"sync"
 
-	"github.com/luxfi/crypto/common"
+	"lux.network/crypto/common"
 	"golang.org/x/crypto/sha3"
 )
 

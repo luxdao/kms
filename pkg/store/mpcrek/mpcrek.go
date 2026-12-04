@@ -1,5 +1,5 @@
 // Package mpcrek bootstraps the KMS Root Encryption Key (REK) from a
-// luxfi/mpc threshold cluster.
+// lux.network/mpc threshold cluster.
 //
 // # Threat model
 //
@@ -15,7 +15,7 @@
 //
 // # Construction (Architecture B)
 //
-// The REK is fetched from a t-of-n luxfi/mpc cluster ONCE at boot via
+// The REK is fetched from a t-of-n lux.network/mpc cluster ONCE at boot via
 // ZAP. The KMS pod authenticates with its IAM JWT (org-scoped,
 // `client_credentials` grant). MPC stores the REK as a sealed entry
 // keyed by `kms/rek/<epoch>`; on `OpDecrypt` it cooperatively unwraps
@@ -71,7 +71,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/luxfi/kms/pkg/mpc"
+	"lux.network/kms/pkg/mpc"
 )
 
 // Errors returned by Bootstrap.

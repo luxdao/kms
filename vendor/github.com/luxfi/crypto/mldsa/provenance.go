@@ -6,7 +6,7 @@ package mldsa
 import (
 	"sync/atomic"
 
-	"github.com/luxfi/crypto/backend"
+	"lux.network/crypto/backend"
 )
 
 // DispatchTier identifies which path the ML-DSA batch dispatchers will

@@ -3,7 +3,7 @@
 package accel
 
 import (
-	"github.com/luxfi/accel/internal/capi"
+	"lux.network/accel/internal/capi"
 )
 
 // cgoTensorHandle implements tensorHandle using CGO.

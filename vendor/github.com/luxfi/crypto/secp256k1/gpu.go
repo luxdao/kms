@@ -4,9 +4,9 @@
 package secp256k1
 
 import (
-	"github.com/luxfi/accel"
-	"github.com/luxfi/crypto/backend"
-	"github.com/luxfi/crypto/internal/gpuhost"
+	"lux.network/accel"
+	"lux.network/crypto/backend"
+	"lux.network/crypto/internal/gpuhost"
 )
 
 func batchVerifyGPU(pubkeys, msgHashes, sigs [][]byte, out []bool) (bool, error) {

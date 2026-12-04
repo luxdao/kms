@@ -11,7 +11,7 @@ import (
 	"net"
 	"time"
 
-	"github.com/luxfi/mdns"
+	"lux.network/mdns"
 )
 
 // startQUIC bootstraps the QUIC transport path. It is the

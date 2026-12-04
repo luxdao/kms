@@ -30,7 +30,7 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/luxfi/crypto/encryption"
+	"lux.network/crypto/encryption"
 )
 
 // ModeRecipient encapsulates the DEK to a recipient's public key rather than

@@ -337,7 +337,7 @@ GET  /api/v1/committee/status/{walletId}
 
 The existing dual keygen (CGGMP21 for ECDSA + FROST for EdDSA) must be extended:
 
-1. **BLS keygen**: The MPC daemon runs distributed BLS key generation. Each node holds a share of the BLS private key. The combined public key and proof of possession are computed from threshold shares. This uses the `luxfi/crypto/bls` package's `SignProofOfPossession` method.
+1. **BLS keygen**: The MPC daemon runs distributed BLS key generation. Each node holds a share of the BLS private key. The combined public key and proof of possession are computed from threshold shares. This uses the `lux.network/crypto/bls` package's `SignProofOfPossession` method.
 
 2. **RT keygen**: The MPC daemon runs distributed ML-DSA-65 key generation. Each node holds a share. The combined public key and proof of possession follow the same pattern as BLS using the Corona threshold package.
 
@@ -376,8 +376,8 @@ The `CommitteeGen` counter is monotonically increasing. When the operator create
 
 ### Phase 2: MPC Daemon Validator Keygen (Week 3-4)
 
-- Add BLS threshold DKG to MPC daemon (using `luxfi/crypto/bls` threshold API).
-- Add RT threshold DKG to MPC daemon (using `luxfi/Corona/threshold`).
+- Add BLS threshold DKG to MPC daemon (using `lux.network/crypto/bls` threshold API).
+- Add RT threshold DKG to MPC daemon (using `lux.network/Corona/threshold`).
 - Add `HybridProofOfPossession` generation from threshold shares.
 - Add signing authority fence (`SigningEnabled`, `CommitteeGen`).
 - Deliverable: `/api/v1/keygen/validator` endpoint, unit tests with 3-node local cluster.

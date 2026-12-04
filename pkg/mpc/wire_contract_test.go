@@ -2,7 +2,7 @@ package mpc
 
 // wire_contract_test.go — pins the KMS↔MPC ZAP wire to the mpcd server
 // contract so the two hand-maintained copies of the wire can't silently drift
-// again. The shapes below are transcribed from luxfi/mpc
+// again. The shapes below are transcribed from lux.network/mpc
 // pkg/api/zap_kms_server.go (kmsZapSignRequest, kmsZapKeygenRequest) and
 // pkg/api/server.go (KeygenResult) as of mpc v1.17.9. If the KMS-side structs
 // drift from these, these tests fail in CI — which is the guard that was
@@ -14,7 +14,7 @@ import (
 	"testing"
 )
 
-// mpcdSignRequest mirrors luxfi/mpc pkg/api/zap_kms_server.go kmsZapSignRequest.
+// mpcdSignRequest mirrors lux.network/mpc pkg/api/zap_kms_server.go kmsZapSignRequest.
 // The daemon rejects the request unless vault_id AND wallet_id are non-empty
 // and reads the message bytes from `payload`.
 type mpcdSignRequest struct {
@@ -23,7 +23,7 @@ type mpcdSignRequest struct {
 	Payload  []byte `json:"payload"`
 }
 
-// mpcdKeygenResult mirrors luxfi/mpc pkg/api/server.go KeygenResult (the body
+// mpcdKeygenResult mirrors lux.network/mpc pkg/api/server.go KeygenResult (the body
 // the daemon marshals back for OpKMSKeygen).
 type mpcdKeygenResult struct {
 	WalletID    string `json:"wallet_id"`

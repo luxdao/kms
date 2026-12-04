@@ -1,7 +1,7 @@
 .PHONY: build test clean docker dev
 
 BINARY := kms
-IMAGE  := ghcr.io/luxfi/kms:latest
+IMAGE  := oci.hanzo.ai/luxdao/kms:latest
 
 
 build:

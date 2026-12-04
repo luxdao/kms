@@ -12,7 +12,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/luxfi/kms/pkg/zapclient"
+	"lux.network/kms/pkg/zapclient"
 )
 
 // TestDialListensNowhere boots a KMS server on loopback and asks the operating

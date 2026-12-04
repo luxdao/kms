@@ -1,6 +1,6 @@
 services:
   kms:
-    image: ghcr.io/luxfi/kms:latest
+    image: oci.hanzo.ai/luxdao/kms:latest
     ports:
       - "8080:8080"
     environment:
@@ -17,7 +17,7 @@ services:
       retries: 3
 
   mpc:
-    image: ghcr.io/luxfi/mpc:latest
+    image: oci.hanzo.ai/luxdao/mpc:latest
     ports:
       - "8081:8081"
 

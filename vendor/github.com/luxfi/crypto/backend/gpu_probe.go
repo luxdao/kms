@@ -3,7 +3,7 @@
 
 package backend
 
-import "github.com/luxfi/crypto/internal/gpuhost"
+import "lux.network/crypto/internal/gpuhost"
 
 // gpuLinked reports whether the GPU substrate is reachable right now.
 // The first call triggers a one-time accel.Init() inside gpuhost; the

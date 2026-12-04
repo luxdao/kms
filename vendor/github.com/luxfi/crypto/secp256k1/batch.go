@@ -4,7 +4,7 @@
 package secp256k1
 
 // BatchThreshold is the minimum batch length at which BatchVerifySignature
-// will try to dispatch through github.com/luxfi/accel.
+// will try to dispatch through lux.network/accel.
 var BatchThreshold = 64
 
 // BatchVerifySignature verifies a slice of (pubkey, msgHash, sig) triples.

@@ -11,10 +11,10 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/luxfi/kms/pkg/keys"
-	"github.com/luxfi/kms/pkg/mpc"
-	"github.com/luxfi/kms/pkg/store"
-	badger "github.com/luxfi/zapdb"
+	"lux.network/kms/pkg/keys"
+	"lux.network/kms/pkg/mpc"
+	"lux.network/kms/pkg/store"
+	badger "lux.network/zapdb"
 )
 
 // fakeMPC records Sign delegations and returns a canned signature. It

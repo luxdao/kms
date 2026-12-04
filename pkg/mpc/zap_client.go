@@ -10,8 +10,8 @@ import (
 	"strings"
 	"time"
 
-	kmszap "github.com/luxfi/kms/pkg/zap"
-	"github.com/luxfi/zap"
+	kmszap "lux.network/kms/pkg/zap"
+	"lux.network/zap"
 )
 
 // ZAP opcodes for KMS ↔ MPC protocol.

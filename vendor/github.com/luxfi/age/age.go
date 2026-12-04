@@ -55,8 +55,8 @@ import (
 	"slices"
 	"sort"
 
-	"github.com/luxfi/age/internal/format"
-	"github.com/luxfi/age/internal/stream"
+	"lux.network/age/internal/format"
+	"lux.network/age/internal/stream"
 )
 
 // An Identity is passed to [Decrypt] to unwrap an opaque file key from a

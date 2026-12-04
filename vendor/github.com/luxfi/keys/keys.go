@@ -19,13 +19,13 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/luxfi/crypto/bls/signer/localsigner"
-	luxcrypto "github.com/luxfi/crypto/secp256k1"
-	"github.com/luxfi/go-bip32"
-	"github.com/luxfi/go-bip39"
-	"github.com/luxfi/ids"
-	"github.com/luxfi/protocol/p/signer"
-	luxtls "github.com/luxfi/tls"
+	"lux.network/crypto/bls/signer/localsigner"
+	luxcrypto "lux.network/crypto/secp256k1"
+	"lux.network/go-bip32"
+	"lux.network/go-bip39"
+	"lux.network/ids"
+	"lux.network/protocol/p/signer"
+	luxtls "lux.network/tls"
 	"golang.org/x/crypto/sha3"
 )
 

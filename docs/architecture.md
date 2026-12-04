@@ -14,7 +14,7 @@
 
 ```
                      +-----------------------------+
-                     |   luxfi/mpc cluster         |
+                     |   lux.network/mpc cluster         |
                      |   (t-of-n; default 2-of-3)  |
                      |                             |
                      |   stores wrapped REK at     |

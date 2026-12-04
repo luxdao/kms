@@ -14,7 +14,7 @@ import (
 	"math/big"
 	"strings"
 
-	"github.com/luxfi/go-bip39/wordlists"
+	"lux.network/go-bip39/wordlists"
 	"golang.org/x/crypto/pbkdf2"
 )
 

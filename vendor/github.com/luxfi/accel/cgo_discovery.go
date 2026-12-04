@@ -53,7 +53,7 @@ const (
 
 	// SourceModuleRelative: ${SRCDIR}/../../../mlx/{include,build} —
 	// in-tree dev fallback, only valid when accel is in a Go workspace
-	// next to luxfi/mlx (NOT when accel is in the Go module cache).
+	// next to lux.network/mlx (NOT when accel is in the Go module cache).
 	SourceModuleRelative Source = "module-relative"
 
 	// SourceMissing: no candidate prefix on this host has the headers
@@ -211,10 +211,10 @@ func buildCandidates() []Candidate {
 	)
 
 	// 8. Module-relative fallback — only resolves outside the Go
-	// module cache (i.e. in a workspace next to luxfi/mlx).
+	// module cache (i.e. in a workspace next to lux.network/mlx).
 	//
-	// cgo_discovery.go lives at the root of github.com/luxfi/accel,
-	// and luxfi/mlx is a SIBLING repo, so the path is `../mlx`. The
+	// cgo_discovery.go lives at the root of lux.network/accel,
+	// and lux.network/mlx is a SIBLING repo, so the path is `../mlx`. The
 	// equivalent in ops/code/code_cpu.go is `../../../mlx`. Both
 	// resolve to the same on-disk directory in the canonical dev
 	// layout.

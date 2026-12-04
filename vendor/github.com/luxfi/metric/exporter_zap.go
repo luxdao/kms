@@ -3,7 +3,7 @@
 
 // ZAP-native metric exporter — the default metric transport.
 //
-// Metric families serialize to JSON inside a luxfi/zap envelope and ship
+// Metric families serialize to JSON inside a lux.network/zap envelope and ship
 // over TCP to a ZAP-aware o11y collector (hanzo/o11y has a matching
 // receiver). Zero google.golang.org/protobuf, zero OTLP, zero gRPC.
 //
@@ -16,7 +16,7 @@
 // MetricBatch carries app/resource attributes + a list of MetricFamily
 // rows (same shape as the in-process gatherer.Gather() output).
 //
-// Mirrors luxfi/trace/exporter_zap.go (MsgSpanBatch=1). The two
+// Mirrors lux.network/trace/exporter_zap.go (MsgSpanBatch=1). The two
 // transports share the same ZAP node + collector endpoint by convention
 // (the o11y collector binds :4317 and routes by MsgType in the envelope
 // flags field).
@@ -32,14 +32,14 @@ import (
 	"sync"
 	"time"
 
-	"github.com/luxfi/zap"
+	"lux.network/zap"
 )
 
 // MsgMetricBatch is the ZAP MsgType that carries a MetricBatch payload.
 //
 // Stable wire ID for the metric transport on the ZAP bus. Append-only —
 // renumbering breaks every deployed collector in lockstep. Coordinates
-// with luxfi/trace.MsgSpanBatch (=1); collectors switch on the
+// with lux.network/trace.MsgSpanBatch (=1); collectors switch on the
 // MsgType-in-flags-upper-byte to route to the right ingest path.
 const MsgMetricBatch uint16 = 2
 
@@ -102,7 +102,7 @@ type ZAPExporterConfig struct {
 	Logger *slog.Logger
 }
 
-// ZAPExporter ships metric families over a luxfi/zap connection.
+// ZAPExporter ships metric families over a lux.network/zap connection.
 //
 // Fire-and-forget by design: tracing and metrics MUST NEVER block the
 // host process. Send failures invalidate the cached connection and
@@ -318,7 +318,7 @@ func translateFamily(fam *MetricFamily) MetricFamilyWire {
 //	zap header (16) + root object { bytes payload @ offset 0 }
 //
 // MsgMetricBatch goes in the upper 8 bits of the ZAP flags field —
-// same convention luxfi/trace uses for MsgSpanBatch.
+// same convention lux.network/trace uses for MsgSpanBatch.
 func encodeMetricBatch(payload []byte) ([]byte, error) {
 	const envelopeSize = 16
 	b := zap.NewBuilder(envelopeSize + 64 + len(payload))

@@ -3,7 +3,7 @@
 
 package constants
 
-import "github.com/luxfi/geth/common"
+import "lux.network/geth/common"
 
 // BlackholeAddr is the address where assets are burned.
 var BlackholeAddr = common.Address{

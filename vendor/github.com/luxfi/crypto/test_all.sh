@@ -6,25 +6,25 @@ echo "================================================"
 
 # Set up module replace directives for local development
 cat > go.mod <<GOMOD
-module github.com/luxfi/crypto
+module lux.network/crypto
 
 go 1.21
 
 require (
     github.com/cloudflare/circl v1.6.1
     github.com/stretchr/testify v1.9.0
-    github.com/luxfi/geth v1.16.34
-    github.com/luxfi/lattice/v6 v6.1.1
-    github.com/luxfi/corona v0.7.6
+    lux.network/geth v1.16.34
+    lux.network/lattice/v6 v6.1.1
+    lux.network/corona v0.7.6
 )
 
 replace (
-    github.com/luxfi/crypto/lamport => ./lamport
-    github.com/luxfi/crypto/mlkem => ./mlkem
-    github.com/luxfi/crypto/mldsa => ./mldsa
-    github.com/luxfi/crypto/slhdsa => ./slhdsa
-    github.com/luxfi/crypto/precompile => ./precompile
-    github.com/luxfi/corona => ../corona
+    lux.network/crypto/lamport => ./lamport
+    lux.network/crypto/mlkem => ./mlkem
+    lux.network/crypto/mldsa => ./mldsa
+    lux.network/crypto/slhdsa => ./slhdsa
+    lux.network/crypto/precompile => ./precompile
+    lux.network/corona => ../corona
 )
 GOMOD
 

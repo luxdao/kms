@@ -7,7 +7,7 @@
 //
 //  - Identity: every caller signs its envelope with a mnemonic-derived
 //    ML-DSA-65 key whose NodeID is the canonical SHAKE256-384 digest
-//    (luxfi/keys.ServiceIdentity + luxfi/ids.NodeIDSchemeMLDSA65).
+//    (lux.network/keys.ServiceIdentity + lux.network/ids.NodeIDSchemeMLDSA65).
 //
 //  - Authority: consensus says which NodeIDs are currently authorized
 //    for which path under which cert profile. The Polaris cert
@@ -36,7 +36,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/luxfi/ids"
+	"lux.network/ids"
 )
 
 // Op is the wire opcode under authorization. Re-exported as a typed
@@ -100,7 +100,7 @@ func (o Op) String() string {
 // asks "is this verified NodeID authorized for this op on this path?"
 type Identity struct {
 	// NodeID is the 20-byte canonical NodeID derived from the service
-	// mnemonic + path via luxfi/keys.NewServiceIdentity. Map-key safe.
+	// mnemonic + path via lux.network/keys.NewServiceIdentity. Map-key safe.
 	NodeID ids.NodeID
 
 	// FullDigest is the 48-byte SHAKE256-384 commitment to the

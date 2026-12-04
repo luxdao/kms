@@ -29,9 +29,9 @@ import (
 	"math/big"
 	"os"
 
-	"github.com/luxfi/crypto/common"
-	"github.com/luxfi/crypto/rlp"
-	"github.com/luxfi/crypto/secret"
+	"lux.network/crypto/common"
+	"lux.network/crypto/rlp"
+	"lux.network/crypto/secret"
 )
 
 // Re-export common types at the package level for convenience

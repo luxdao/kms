@@ -6,7 +6,7 @@
 // run through the same verify→authorize→dispatch core: OpSign requires
 // the operator (write) authority, OpVerify the validator (read)
 // authority. The KMS process NEVER holds full key material — it hands a
-// verified request to a SignBackend that delegates to the luxfi/mpc
+// verified request to a SignBackend that delegates to the lux.network/mpc
 // t-of-n cluster. A single node cannot produce a signature.
 
 package zapserver
@@ -22,7 +22,7 @@ import (
 // dispatch to. Deliberately narrow and transport-free: the zapserver
 // verifies the envelope and runs consensus authorization, then hands
 // the verified request here. Implementations delegate to the MPC
-// t-of-n cluster (luxfi/mpc); they hold no full private key.
+// t-of-n cluster (lux.network/mpc); they hold no full private key.
 type SignBackend interface {
 	// Sign produces a threshold signature over msg using the named
 	// validator key. keyType is "bls" or "corona". The t-of-n MPC

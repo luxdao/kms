@@ -41,9 +41,9 @@ package mldsa
 import (
 	"errors"
 
-	"github.com/luxfi/accel"
-	"github.com/luxfi/crypto/backend"
-	"github.com/luxfi/crypto/internal/gpuhost"
+	"lux.network/accel"
+	"lux.network/crypto/backend"
+	"lux.network/crypto/internal/gpuhost"
 )
 
 // modeToCAPI maps an ML-DSA Mode to the FIPS 204 NIST level integer accepted

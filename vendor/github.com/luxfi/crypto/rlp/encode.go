@@ -23,7 +23,7 @@ import (
 	"encoding/binary"
 	"math/big"
 
-	"github.com/luxfi/crypto/common"
+	"lux.network/crypto/common"
 )
 
 // EncodeToBytes returns the RLP encoding of val.

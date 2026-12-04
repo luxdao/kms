@@ -1,18 +1,18 @@
-// Package gpuhost provides the runtime hook between luxfi/crypto algorithm
-// packages and github.com/luxfi/accel.
+// Package gpuhost provides the runtime hook between lux.network/crypto algorithm
+// packages and lux.network/accel.
 //
 // gpuhost owns a singleton accel session and exposes thin helpers that
 // algorithm packages call to ask "is GPU available right now?" and to
 // fetch the session for batch operations.
 //
-// gpuhost is internal: callers outside luxfi/crypto must use the public
+// gpuhost is internal: callers outside lux.network/crypto must use the public
 // dispatchers in each algorithm package, which call gpuhost.
 package gpuhost
 
 import (
 	"sync"
 
-	"github.com/luxfi/accel"
+	"lux.network/accel"
 )
 
 var (
@@ -66,7 +66,7 @@ func InitError() error {
 	return initErr
 }
 
-// Diagnostic snapshots live in github.com/luxfi/crypto/backend (Probe()).
+// Diagnostic snapshots live in lux.network/crypto/backend (Probe()).
 // gpuhost stays narrow: Init / Available / Session / InitError — the
 // substrate primitives. Anything richer is a diagnostic question and
 // belongs in backend, which is the canonical runtime substrate selector.

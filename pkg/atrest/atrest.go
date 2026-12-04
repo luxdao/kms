@@ -33,7 +33,7 @@ import (
 	"os"
 	"path/filepath"
 
-	badger "github.com/luxfi/zapdb"
+	badger "lux.network/zapdb"
 )
 
 // KeyEnv is the ONE name for the store's at-rest key: 32 raw bytes, base64.

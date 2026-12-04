@@ -6,7 +6,7 @@ package localsigner
 import (
 	"errors"
 
-	"github.com/luxfi/crypto/bls"
+	"lux.network/crypto/bls"
 )
 
 var (

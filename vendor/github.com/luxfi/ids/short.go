@@ -9,8 +9,8 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/luxfi/crypto/cb58"
-	"github.com/luxfi/crypto/hash"
+	"lux.network/crypto/cb58"
+	"lux.network/crypto/hash"
 )
 
 const ShortIDLen = 20

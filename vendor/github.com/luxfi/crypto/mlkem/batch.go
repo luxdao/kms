@@ -4,7 +4,7 @@
 package mlkem
 
 // BatchThreshold is the minimum batch length at which BatchEncapsulate /
-// BatchDecapsulate will try to dispatch through github.com/luxfi/accel.
+// BatchDecapsulate will try to dispatch through lux.network/accel.
 var BatchThreshold = 64
 
 // BatchEncapsulate runs Encapsulate for a slice of public keys, returning the

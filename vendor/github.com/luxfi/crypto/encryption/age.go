@@ -11,7 +11,7 @@ import (
 	"os"
 	"strings"
 
-	"github.com/luxfi/age"
+	"lux.network/age"
 )
 
 // DecryptPrivateKeyWithPassword decrypts an age-encrypted private key using a password.

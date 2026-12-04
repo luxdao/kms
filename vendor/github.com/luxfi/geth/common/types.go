@@ -30,9 +30,9 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/luxfi/crypto"
-	cryptoCommon "github.com/luxfi/crypto/common"
-	"github.com/luxfi/geth/common/hexutil"
+	"lux.network/crypto"
+	cryptoCommon "lux.network/crypto/common"
+	"lux.network/geth/common/hexutil"
 	"golang.org/x/crypto/sha3"
 )
 
@@ -500,7 +500,7 @@ func (b PrettyBytes) TerminalString() string {
 }
 
 // Crypto wrapper functions
-// These wrap the github.com/luxfi/crypto functions to provide proper type conversions
+// These wrap the lux.network/crypto functions to provide proper type conversions
 // between common.Address and cryptoCommon.Address types.
 
 // KeccakState wraps sha3.state. It is an alias to crypto.KeccakState.

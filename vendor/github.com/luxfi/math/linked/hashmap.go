@@ -3,7 +3,7 @@
 
 package linked
 
-import luxmath "github.com/luxfi/math"
+import luxmath "lux.network/math"
 
 type keyValue[K, V any] struct {
 	key   K

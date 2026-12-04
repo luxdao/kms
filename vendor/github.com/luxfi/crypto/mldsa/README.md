@@ -55,7 +55,7 @@ CGO_ENABLED=1 go build ./...
 ## Usage
 
 ```go
-import "github.com/luxfi/lux/crypto/mldsa"
+import "lux.network/lux/crypto/mldsa"
 
 // Generate key pair (ML-DSA-65 recommended)
 priv, err := mldsa.GenerateKey(rand.Reader, mldsa.MLDSA65)

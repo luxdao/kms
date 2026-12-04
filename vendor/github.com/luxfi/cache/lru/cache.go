@@ -7,8 +7,8 @@ package lru
 import (
 	"sync"
 
-	"github.com/luxfi/cache"
-	"github.com/luxfi/container"
+	"lux.network/cache"
+	"lux.network/container"
 )
 
 // Cache is the standard LRU cache - ONE implementation, no duplicates

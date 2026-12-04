@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/luxfi/zap"
+	"lux.network/zap"
 )
 
 // A client with no session has no binding to sign and no key to seal

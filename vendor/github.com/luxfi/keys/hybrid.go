@@ -66,8 +66,8 @@ import (
 	"fmt"
 	"io"
 
-	mldsa "github.com/luxfi/crypto/mldsa"
-	secp "github.com/luxfi/crypto/secp256k1"
+	mldsa "lux.network/crypto/mldsa"
+	secp "lux.network/crypto/secp256k1"
 	"golang.org/x/crypto/sha3"
 )
 
@@ -170,7 +170,7 @@ func (sk *HybridPrivateKey) Wipe() {
 	}
 	// secp256k1.PrivateKey holds key bytes in an unexported field;
 	// the canonical wipe is to drop the pointer reference and let the
-	// GC reclaim — luxfi/crypto/secp256k1 does not export a Zeroize
+	// GC reclaim — lux.network/crypto/secp256k1 does not export a Zeroize
 	// (the scalar is consumed by SignHash internally and the bytes
 	// live in the heap). Dropping the reference is the best we can
 	// portably do without forking the upstream API.

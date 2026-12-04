@@ -17,7 +17,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/luxfi/age"
+	"lux.network/age"
 	"github.com/minio/minio-go/v7"
 	"github.com/minio/minio-go/v7/pkg/credentials"
 )

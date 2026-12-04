@@ -6,8 +6,8 @@ package keys
 import (
 	"fmt"
 
-	"github.com/luxfi/address"
-	"github.com/luxfi/constants"
+	"lux.network/address"
+	"lux.network/constants"
 )
 
 // Unit constants for LUX amounts

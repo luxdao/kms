@@ -4,7 +4,7 @@
 package secp256k1
 
 import (
-	"github.com/luxfi/cache/lru"
+	"lux.network/cache/lru"
 )
 
 // RecoverCacheType provides a cache for public key recovery with methods

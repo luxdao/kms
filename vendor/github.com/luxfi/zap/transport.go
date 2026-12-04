@@ -29,7 +29,7 @@ const (
 	// TransportQUIC selects the QUIC transport from the quic
 	// subpackage. Requires:
 	//
-	//   import _ "github.com/luxfi/zap/quic"
+	//   import _ "lux.network/zap/quic"
 	//
 	// in some package linked into the binary, so the QUIC factory
 	// registers itself at init time.
@@ -39,7 +39,7 @@ const (
 // ErrTransportUnavailable is returned by NewNode when the requested
 // Transport has no registered factory. For TransportQUIC, this means
 // the quic subpackage was not imported.
-var ErrTransportUnavailable = errors.New("zap: transport unavailable (did you import _ \"github.com/luxfi/zap/quic\"?)")
+var ErrTransportUnavailable = errors.New("zap: transport unavailable (did you import _ \"lux.network/zap/quic\"?)")
 
 // TransportFactory is the extension point the quic subpackage uses
 // to register itself with this package at init time, avoiding an

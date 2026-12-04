@@ -6,7 +6,7 @@ package cache
 import (
 	"sync"
 
-	"github.com/luxfi/metric"
+	"lux.network/metric"
 )
 
 // DualMapCache is a simple two-map cache placeholder with migration hooks.

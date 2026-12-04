@@ -543,7 +543,7 @@ func MLDSASignBatch(session *Session, mode int, msgs, sks, sigs *Tensor) error {
 // When libluxaccel has not linked an implementation, the weak stub
 // returns LUX_NO_BACKEND which surfaces as ErrNoBackends — callers
 // then route to their per-poly CPU NTT (Pulsar does this via the
-// luxfi/lattice/v7 dispatcher).
+// lux.network/lattice/v7 dispatcher).
 func LatticeNTTMLDSABatch(session *Session, polys *Tensor, inverse bool) error {
 	var inv C.int
 	if inverse {

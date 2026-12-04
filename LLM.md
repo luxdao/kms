@@ -155,7 +155,7 @@ the ZAP ops 0x0040-0x0043, one store behind both.
   `ZapClient.call()` surfaces a daemon `{"error":…}` as a REAL error — killing the false-green
   empty-signature-with-nil-error path. Cross-repo guard `pkg/mpc/wire_contract_test.go`.
   End-to-end proven on the zoo ring (ephemeral pod: keygen made a degree-2 wallet, sign
-  verified). `luxfi/kms:v1.12.3` image is built.
+  verified). `lux.network/kms:v1.12.3` image is built.
 - **`lux-kms-go` (ns `lux-kms-go`, statefulset `kms`, currently `v1.11.11`) upgrade to v1.12.3
   is STAGED.** It is secrets-only (`MPC_VAULT_ID` empty, `ZAP_PORT=0`) with a legacy
   `KMS_MASTER_KEY_B64` REK → it does NOT MPC-sign, so it is NOT exposed to the false-green bug.
@@ -199,7 +199,7 @@ restart the IAM pod (it caches application records in-memory).
 
 ## MPC-rooted Root Encryption Key (2026-06-07)
 
-The Root Encryption Key (REK) comes from a luxfi/mpc threshold cluster
+The Root Encryption Key (REK) comes from a lux.network/mpc threshold cluster
 rather than a static K8s Secret env var, which is what resolved the
 master-key split-brain.
 
@@ -211,7 +211,7 @@ KMS pod (one process)
   ↑ mpcrek.Bootstrap (pkg/store/mpcrek)
   ↑ → pkg/mpc.ZapClient.Decrypt(keyID="kms/rek/v1")
   ↑
-luxfi/mpc cluster (t-of-n)
+lux.network/mpc cluster (t-of-n)
   - stores the wrapped REK as its own threshold record
   - returns the unwrapped 32-byte REK over the AEAD-sealed ZAP wire
     (X25519+ML-KEM-768 hybrid handshake)
@@ -283,7 +283,7 @@ unauthenticated dial continues to work.
 
 ## v1.9.0 — pkg/iamclient + ZAP bearer-on-handshake (LP-103)
 
-Pairs with luxfi/mpc v1.14.0 pkg/zapauth. KMS mints an OAuth2
+Pairs with lux.network/mpc v1.14.0 pkg/zapauth. KMS mints an OAuth2
 client_credentials JWT against Hanzo IAM, caches per audience with
 60-second early refresh, attaches it via OpAuthHello (0x00EF) BEFORE
 the existing X25519+ML-KEM-768 handshake.
@@ -341,7 +341,7 @@ frames it on ZAP, `Server.HTTPHandler` frames it on HTTP). Mounted at
 - **Threshold sign** (`OpSign`/`OpVerify`) dispatches to a
   `zapserver.SignBackend` (wired by `pkg/sdksign` over the MPC-backed
   `keys.Manager`). KMS holds NO full key material — signing is t-of-n in
-  luxfi/mpc. Verify is a local public-key check: ed25519 (corona) via
+  lux.network/mpc. Verify is a local public-key check: ed25519 (corona) via
   stdlib; secp256k1 (bls) is delegated to the chain/precompile layer
   (`sdksign.ErrVerifyBLSDelegated`) — a documented boundary, not a stub.
 - **Status mapping**: OK→200, not-found→404, forbid→403 (replay masked as
@@ -357,7 +357,7 @@ here).
 
 KMS is an MPC-backed key management service for the Lux Network. It manages validator keys, threshold signing, secret storage, and key rotation using distributed Multi-Party Computation.
 
-**No legacy fork. No PostgreSQL. No Node.js.** The active server is a pure Go binary in `cmd/kms/` backed by `luxfi/mpc` for threshold cryptography and `luxfi/zapdb` for storage.
+**No legacy fork. No PostgreSQL. No Node.js.** The active server is a pure Go binary in `cmd/kms/` backed by `lux.network/mpc` for threshold cryptography and `lux.network/zapdb` for storage.
 
 ## Architecture
 
@@ -373,7 +373,7 @@ Client (ATS/BD/TA) → KMS (Go, :8080) → MPC (CGGMP21/FROST, via ZAP)
 
 ### Storage: ZapDB (not SQLite, not PostgreSQL)
 
-KMS uses `luxfi/zapdb` as its embedded storage engine. ZapDB is a Badger-derived LSM key-value store with built-in encrypted replication to S3.
+KMS uses `lux.network/zapdb` as its embedded storage engine. ZapDB is a Badger-derived LSM key-value store with built-in encrypted replication to S3.
 
 **Why ZapDB over Base/SQLite:**
 - Built-in `Replicator` with incremental + snapshot backup to S3 (no sidecar, no plugin)
@@ -394,7 +394,7 @@ s3://lux-kms-backups/kms/{node-id}/
 All key operations delegate to the MPC service at `~/work/lux/mpc/`. KMS never holds private key material — it holds metadata (validator IDs, wallet IDs, public keys, policy) and delegates all cryptographic operations to MPC.
 
 **Two transport paths to MPC:**
-- **ZAP (preferred, in-cluster):** `pkg/mpc/zap_client.go` — binary protocol over `luxfi/zap`, opcodes 0x0001-0x0031
+- **ZAP (preferred, in-cluster):** `pkg/mpc/zap_client.go` — binary protocol over `lux.network/zap`, opcodes 0x0001-0x0031
 - **HTTP (fallback, cross-cluster):** `pkg/mpc/client.go` — REST API over HTTP
 
 **MPC operations:**
@@ -428,16 +428,16 @@ The `pkg/store/crypto.go` implements envelope encryption:
 | `cmd/kms/` | Go | Server entrypoint |
 | `pkg/keys/` | Go | Key lifecycle (generate, sign, rotate) — delegates to MPC |
 | `pkg/attestation/` | Go | Composite confidential-attestation gate for epoch-key release (mirrors luxcpp/crypto/attestation C ABI) |
-| `pkg/mpc/` | Go | MPC client (ZAP + HTTP transports to luxfi/mpc daemon) |
+| `pkg/mpc/` | Go | MPC client (ZAP + HTTP transports to lux.network/mpc daemon) |
 | `pkg/store/` | Go | ZapDB-backed metadata + secret store |
 | `pkg/zapclient/` | Go | Low-level ZAP client (used by root `kms` package) |
-| `pkg/zapserver/` | Go | ZAP server exposing SecretStore over luxfi/zap |
+| `pkg/zapserver/` | Go | ZAP server exposing SecretStore over lux.network/zap |
 | `k8s/` | YAML | K8s manifests (StatefulSet + Service) |
 
 ## Canonical client usage
 
 ```go
-import "github.com/luxfi/kms"
+import "lux.network/kms"
 
 // One line at process start — populates os.Setenv with every secret.
 func main() {
@@ -533,18 +533,18 @@ StatefulSet (replicas=1) with PVC for ZapDB data. ZapDB Replicator runs in-proce
 
 - **Auth**: Hanzo IAM JWT tokens (JWKS validation)
 - **Callers**: ATS, BD, TA (all Go services)
-- **Crypto**: luxfi/mpc (CGGMP21 for ECDSA, FROST for EdDSA)
-- **Transport**: ZAP (luxfi/zap) for MPC communication and secret serving
-- **Storage**: ZapDB (luxfi/zapdb) embedded — no external database
+- **Crypto**: lux.network/mpc (CGGMP21 for ECDSA, FROST for EdDSA)
+- **Transport**: ZAP (lux.network/zap) for MPC communication and secret serving
+- **Storage**: ZapDB (lux.network/zapdb) embedded — no external database
 - **Replication**: ZapDB Replicator in-process (S3 + age encryption)
-- **No lux/base fork**: KMS imports `luxfi/zapdb` directly for storage
+- **No lux/base fork**: KMS imports `lux.network/zapdb` directly for storage
 
 ## Dependencies
 
-- `github.com/luxfi/zapdb` — embedded KV store with S3 replication
-- `github.com/luxfi/zap` — binary transport protocol (MPC + secrets)
-- `github.com/luxfi/age` — age encryption for S3 backups
-- `github.com/luxfi/mpc` — MPC daemon (external service, not imported)
+- `lux.network/zapdb` — embedded KV store with S3 replication
+- `lux.network/zap` — binary transport protocol (MPC + secrets)
+- `lux.network/age` — age encryption for S3 backups
+- `lux.network/mpc` — MPC daemon (external service, not imported)
 
 ## Build (CI) — go.sum re-tag staleness
 
@@ -554,7 +554,7 @@ CGO sqlcipher build needs them, so the module cache (full trees) is used
 instead of the in-tree `vendor/`. `Dockerfile.operator` builds with
 `CGO_ENABLED=0` and CAN use `-mod=vendor` (blst's cgo file is excluded).
 
-Because CI sets `GOPRIVATE=github.com/luxfi/*`, it fetches luxfi modules
+Because CI sets `GOPRIVATE=lux.network/*`, it fetches luxfi modules
 **direct from GitHub** (not the public proxy). When a luxfi tag is
 force-moved (re-tagged to a different commit) after kms's go.sum was
 written, `go mod download` fails with `checksum mismatch / SECURITY
@@ -568,15 +568,15 @@ via the "vendor: sync … docs" lineage.)
 
 ## keys ↔ kms cycle (phantom tag) — does NOT block the build
 
-`luxfi/keys` (v1.0.9+) require `luxfi/kms@v1.9.12` and `@v1.11.3` — tags
+`lux.network/keys` (v1.0.9+) require `lux.network/kms@v1.9.12` and `@v1.11.3` — tags
 that were never published (kms jumps v1.9.10→v1.9.13→v1.11.0…). This is
 a release-ordering accident, NOT a code cycle: the package graph is
-acyclic — `go list -deps ./pkg/zapclient` has zero luxfi/keys
+acyclic — `go list -deps ./pkg/zapclient` has zero lux.network/keys
 (pkg/envelope is interface-decoupled; keys appears only in its _test.go
 files). kms building itself never fetches the phantom: Go resolves the
 kms module's own packages from the local tree, and MVS upgrades any
 consumer past the phantom to a real kms tag. The server (cmd/kms uses
-the in-repo `pkg/keys`) and operator compile ZERO external luxfi/keys —
+the in-repo `pkg/keys`) and operator compile ZERO external lux.network/keys —
 no keys content ships in either image.
 
 ## Web UI (the go:embed SPA) — shipped
@@ -591,7 +591,7 @@ All persist to ZapDB (Badger KV); secrets keep the AES-256-GCM envelope under
 the MPC-rooted REK (`pkg/store/crypto.go`). Passwords are hashed (argon2id),
 never plaintext. Routes are `/v1`-only. e2e green, deployed.
 
-Canonical image: `ghcr.io/luxfi/kms` (Lux) and its Hanzo white-label fork
+Canonical image: `oci.hanzo.ai/luxdao/kms` (Lux) and its Hanzo white-label fork
 `ghcr.io/hanzoai/kms` (same Go source, branded by domain). Built by CI from
 the `Dockerfile` (Go → one binary). NO Postgres, NO Redis, NO Node,
 NO Infisical, NO SPA — the service is the API.

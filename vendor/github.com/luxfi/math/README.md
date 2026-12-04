@@ -16,39 +16,39 @@ A comprehensive mathematical utilities library for the Lux ecosystem.
 ## Installation
 
 ```bash
-go get github.com/luxfi/math
+go get lux.network/math
 ```
 
 ## Package Structure
 
 | Package | Description |
 |---------|-------------|
-| `github.com/luxfi/math` | Root package with re-exports for backwards compatibility |
-| `github.com/luxfi/math/big` | Big integer utilities (HexOrDecimal256, U256, parsing) |
-| `github.com/luxfi/math/safe` | Overflow-safe arithmetic operations |
-| `github.com/luxfi/math/bit` | Bit manipulation utilities |
-| `github.com/luxfi/math/set` | Set data structures |
-| `github.com/luxfi/math/linked` | Linked data structures |
-| `github.com/luxfi/math/heap` | Heap implementations |
+| `lux.network/math` | Root package with re-exports for backwards compatibility |
+| `lux.network/math/big` | Big integer utilities (HexOrDecimal256, U256, parsing) |
+| `lux.network/math/safe` | Overflow-safe arithmetic operations |
+| `lux.network/math/bit` | Bit manipulation utilities |
+| `lux.network/math/set` | Set data structures |
+| `lux.network/math/linked` | Linked data structures |
+| `lux.network/math/heap` | Heap implementations |
 
 ## Usage
 
 ```go
 // Import root package (re-exports from subpackages)
-import "github.com/luxfi/math"
+import "lux.network/math"
 
 // Or import specific subpackages directly
 import (
-    "github.com/luxfi/math/big"
-    "github.com/luxfi/math/safe"
-    "github.com/luxfi/math/set"
+    "lux.network/math/big"
+    "lux.network/math/safe"
+    "lux.network/math/set"
 )
 ```
 
 ### Big Integer Operations
 
 ```go
-import "github.com/luxfi/math/big"
+import "lux.network/math/big"
 
 // Parse hex or decimal
 val, _ := big.ParseBig256("0x1234")
@@ -63,7 +63,7 @@ power := big.BigPow(2, 256)
 ### Safe Arithmetic
 
 ```go
-import "github.com/luxfi/math/safe"
+import "lux.network/math/safe"
 
 // Returns (result, overflow bool)
 sum, overflow := safe.SafeAdd(a, b)

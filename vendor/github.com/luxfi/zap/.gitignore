@@ -33,7 +33,7 @@ node_modules/
 .playwright-mcp/
 
 # Sibling repos sharing this parent directory (independent git repos,
-# not part of luxfi/zap — language bindings live at zap-protocol/* and
+# not part of lux.network/zap — language bindings live at zap-protocol/* and
 # subprotocol specs live at zap-proto/*).
 /a2a/
 /acp/

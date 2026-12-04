@@ -1,7 +1,7 @@
 # Hanzo Formatting
 
 ## Overview
-Go module: github.com/luxfi/formatting
+Go module: lux.network/formatting
 
 ## Tech Stack
 - **Language**: Go

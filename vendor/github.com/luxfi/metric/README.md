@@ -2,7 +2,7 @@
 
 # Lux Metrics Library
 
-`github.com/luxfi/metric` is the native metrics library for Lux. It produces a
+`lux.network/metric` is the native metrics library for Lux. It produces a
 scrape-compatible text exposition format and is designed for low overhead in
 hot paths.
 
@@ -16,7 +16,7 @@ hot paths.
 ## Installation
 
 ```bash
-go get github.com/luxfi/metric@latest
+go get lux.network/metric@latest
 ```
 
 ## Quick Start
@@ -27,7 +27,7 @@ package main
 import (
 	"net/http"
 
-	"github.com/luxfi/metric"
+	"lux.network/metric"
 )
 
 func main() {

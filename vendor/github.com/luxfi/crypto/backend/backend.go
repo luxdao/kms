@@ -1,10 +1,10 @@
-// Package backend defines the runtime backend selector for luxfi/crypto.
+// Package backend defines the runtime backend selector for lux.network/crypto.
 //
 // Every crypto package in this module has up to three implementations:
 //
 //   - vanilla: pure-Go reference (always available)
 //   - cgo:     native C library binding (blst, libsecp256k1, ckzg, ...)
-//   - gpu:     batch acceleration via github.com/luxfi/accel
+//   - gpu:     batch acceleration via lux.network/accel
 //
 // The package selects which implementation to run based on the value of
 // Default(). Callers can override programmatically with SetDefault(),
@@ -30,7 +30,7 @@ const (
 	Vanilla
 	// CGo forces the native C-library backed implementation when available.
 	CGo
-	// GPU forces routing through github.com/luxfi/accel when available.
+	// GPU forces routing through lux.network/accel when available.
 	GPU
 )
 
@@ -99,7 +99,7 @@ func SetDefault(b Backend) {
 // when cgo is on and cgo_no.go when cgo is off.
 func CGoAvailable() bool { return cgoLinked }
 
-// GPUAvailable reports whether the luxfi/accel GPU substrate is reachable
+// GPUAvailable reports whether the lux.network/accel GPU substrate is reachable
 // in this process. First call lazily initialises accel via gpuhost; the
 // answer is cached afterwards. Returns false unconditionally when the
 // GPU_DISABLE kill switch is set (see disable.go).

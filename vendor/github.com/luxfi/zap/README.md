@@ -12,7 +12,7 @@
 </p>
 
 ```go
-import "github.com/luxfi/zap"
+import "lux.network/zap"
 ```
 
 ZAP is a high-performance binary protocol for AI agent communication and inter-process messaging. It provides **17x faster serialization** and **11x less memory** than MCP JSON-RPC, while maintaining full compatibility with existing MCP tools.
@@ -194,8 +194,8 @@ Auto-discover MCP servers and accelerate them with ZAP:
 
 ```go
 import (
-    "github.com/luxfi/zap"
-    "github.com/luxfi/zap/mcp"
+    "lux.network/zap"
+    "lux.network/zap/mcp"
 )
 
 func main() {

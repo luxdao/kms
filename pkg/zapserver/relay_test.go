@@ -34,9 +34,9 @@ import (
 	"testing"
 	"time"
 
-	kmszap "github.com/luxfi/kms/pkg/zap"
-	"github.com/luxfi/kms/pkg/zapclient"
-	"github.com/luxfi/zap"
+	kmszap "lux.network/kms/pkg/zap"
+	"lux.network/kms/pkg/zapclient"
+	"lux.network/zap"
 )
 
 // relay sits between a caller and the real KMS holding both session

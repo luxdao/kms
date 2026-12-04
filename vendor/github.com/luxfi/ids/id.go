@@ -10,8 +10,8 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/luxfi/crypto/cb58"
-	"github.com/luxfi/crypto/hash"
+	"lux.network/crypto/cb58"
+	"lux.network/crypto/hash"
 	"github.com/mr-tron/base58/base58"
 )
 
@@ -199,7 +199,7 @@ func (id ID) Prefix(prefixes ...uint64) ID {
 //
 // This is used to generate LP-77 validationIDs.
 //
-// Ref: https://github.com/luxfi/LPs/tree/e333b335c34c8692d84259d21bd07b2bb849dc2c/LPs/77-reinventing-subnets#convertsubnettol1tx
+// Ref: https://github.com/luxdao/LPs/tree/e333b335c34c8692d84259d21bd07b2bb849dc2c/LPs/77-reinventing-subnets#convertsubnettol1tx
 //
 // Wire format (byte-for-byte equal to the historical
 // codec/wrappers.Packer encoding): id || suffix0 || suffix1 || ..., id raw

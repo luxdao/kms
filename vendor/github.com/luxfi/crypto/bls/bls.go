@@ -11,7 +11,7 @@ import (
 
 	"github.com/cloudflare/circl/ecc/bls12381"
 	blssign "github.com/cloudflare/circl/sign/bls"
-	"github.com/luxfi/crypto/secret"
+	"lux.network/crypto/secret"
 )
 
 // Domain separation tags - must match the CGO version (blst) exactly

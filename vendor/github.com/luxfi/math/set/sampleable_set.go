@@ -8,8 +8,8 @@ import (
 	"encoding/json"
 	"slices"
 
-	luxmath "github.com/luxfi/math"
-	"github.com/luxfi/sampler"
+	luxmath "lux.network/math"
+	"lux.network/sampler"
 )
 
 const minSetSize = 16

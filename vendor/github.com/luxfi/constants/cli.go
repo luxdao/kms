@@ -31,6 +31,6 @@ const (
 	TimeParseLayout      = "2006-01-02 15:04:05"
 
 	// Version management
-	LuxCompatibilityURL = "https://raw.githubusercontent.com/luxfi/cli/main/lux-compatibility.json"
+	LuxCompatibilityURL = "https://raw.githubusercontent.com/luxdao/cli/main/lux-compatibility.json"
 	DefaultLuxdVersion  = "v1.21.0"
 )

@@ -9,8 +9,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/luxfi/keys"
-	"github.com/luxfi/kms/pkg/envelope"
+	"lux.network/keys"
+	"lux.network/kms/pkg/envelope"
 )
 
 const testMnemonic = "abandon abandon abandon abandon abandon abandon " +

@@ -7,7 +7,7 @@
 // envelope parsing, signature verification, and the consensus
 // authorizer all run together (not as isolated unit tests). A fake
 // AuthorityProvider drives the consensus decision; a real
-// luxfi/keys.ServiceIdentity produces the envelope signature.
+// lux.network/keys.ServiceIdentity produces the envelope signature.
 
 package zapserver
 
@@ -22,12 +22,12 @@ import (
 	"testing"
 	"time"
 
-	"github.com/luxfi/ids"
-	"github.com/luxfi/keys"
-	"github.com/luxfi/kms/pkg/envelope"
-	"github.com/luxfi/kms/pkg/store"
-	"github.com/luxfi/log"
-	badger "github.com/luxfi/zapdb"
+	"lux.network/ids"
+	"lux.network/keys"
+	"lux.network/kms/pkg/envelope"
+	"lux.network/kms/pkg/store"
+	"lux.network/log"
+	badger "lux.network/zapdb"
 )
 
 // 12-word abandon... about — the canonical BIP-39 KAT mnemonic. Same

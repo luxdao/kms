@@ -22,8 +22,8 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"github.com/luxfi/kms/pkg/keys"
-	"github.com/luxfi/kms/pkg/mpc"
+	"lux.network/kms/pkg/keys"
+	"lux.network/kms/pkg/mpc"
 )
 
 // fakeBackend is a minimal MPCBackend used only by the route tests.

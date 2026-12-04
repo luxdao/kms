@@ -10,7 +10,7 @@ import (
 	"errors"
 	"io"
 
-	"github.com/luxfi/age/internal/format"
+	"lux.network/age/internal/format"
 	"golang.org/x/crypto/chacha20poly1305"
 	"golang.org/x/crypto/hkdf"
 )

@@ -15,8 +15,8 @@ import (
 
 	humanize "github.com/dustin/go-humanize"
 
-	"github.com/luxfi/zapdb/pb"
-	"github.com/luxfi/zapdb/y"
+	"lux.network/zapdb/pb"
+	"lux.network/zapdb/y"
 	"github.com/dgraph-io/ristretto/v2/z"
 )
 

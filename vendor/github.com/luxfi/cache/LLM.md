@@ -7,8 +7,8 @@ Go package for Lux blockchain - cache
 ## Package Information
 
 - **Type**: go
-- **Module**: github.com/luxfi/cache
-- **Repository**: github.com/luxfi/cache
+- **Module**: lux.network/cache
+- **Repository**: lux.network/cache
 
 ## Directory Structure
 
@@ -44,7 +44,7 @@ go test -v ./...
 ## Integration with Lux Ecosystem
 
 This package is part of the Lux blockchain ecosystem. See the main documentation at:
-- GitHub: https://github.com/luxfi
+- GitHub: https://github.com/luxdao
 - Docs: https://docs.lux.network
 
 ---

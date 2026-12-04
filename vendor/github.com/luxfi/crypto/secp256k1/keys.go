@@ -11,10 +11,10 @@ import (
 	"math/big"
 	"strings"
 
-	"github.com/luxfi/cache/lru"
-	"github.com/luxfi/crypto/cb58"
-	"github.com/luxfi/crypto/hash"
-	"github.com/luxfi/ids"
+	"lux.network/cache/lru"
+	"lux.network/crypto/cb58"
+	"lux.network/crypto/hash"
+	"lux.network/ids"
 )
 
 const (
